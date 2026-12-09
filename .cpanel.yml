@@ -1,0 +1,6 @@
+---
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home/ubaysnet/egyus.org/
+    - /bin/cp -Rf assets n $DEPLOYPATH
+    - /bin/cp -f *.html *.js *.ico *.txt *.xml $DEPLOYPATH
