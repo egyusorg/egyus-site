@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-09T06:28:16.402Z",
- "count": 30,
+ "generated": "2026-12-09T17:41:16.201Z",
+ "count": 43,
  "albums": [
   {
    "id": "receptions",
@@ -321,6 +321,123 @@
     "ar": "أول منتدى للحوار بين الحكومة والمواطنين"
    },
    "slideshow": false
+  },
+  {
+   "image": "https://egyus.org/assets/gala-banquet-hall.jpg",
+   "album": "gala",
+   "caption": {
+    "en": "Guests at the gala dinner",
+    "ar": "ضيوف العشاء السنوي"
+   },
+   "slideshow": true
+  },
+  {
+   "image": "https://egyus.org/assets/gala-guests-five.jpg",
+   "album": "gala",
+   "caption": {
+    "en": "Guests at the gala",
+    "ar": "ضيوف الحفل السنوي"
+   },
+   "slideshow": true
+  },
+  {
+   "image": "https://egyus.org/assets/gala-podium-award.jpg",
+   "album": "gala",
+   "caption": {
+    "en": "On stage at the gala",
+    "ar": "على المنصة خلال الحفل السنوي"
+   },
+   "slideshow": true
+  },
+  {
+   "image": "https://egyus.org/assets/gala-podium-speech.jpg",
+   "album": "gala",
+   "caption": {
+    "en": "Remarks at the gala",
+    "ar": "كلمة خلال الحفل السنوي"
+   },
+   "slideshow": true
+  },
+  {
+   "image": "https://egyus.org/assets/gala-stage-honors.jpg",
+   "album": "gala",
+   "caption": {
+    "en": "Honorees on stage",
+    "ar": "تكريم على المنصة"
+   },
+   "slideshow": true
+  },
+  {
+   "image": "https://egyus.org/assets/women-leaders-group.jpg",
+   "album": "gala",
+   "caption": {
+    "en": "Women leaders of the community",
+    "ar": "سيدات قياديات من أبناء الجالية"
+   },
+   "slideshow": true
+  },
+  {
+   "image": "https://egyus.org/assets/interfaith-guests.jpg",
+   "album": "gala",
+   "caption": {
+    "en": "Guests of different faiths at the same table",
+    "ar": "ضيوف من مختلف الأديان على مائدة واحدة"
+   },
+   "slideshow": true
+  },
+  {
+   "image": "https://egyus.org/assets/consulate-reception-1.jpg",
+   "album": "visits",
+   "caption": {
+    "en": "Reception at the consulate",
+    "ar": "حفل استقبال في القنصلية"
+   },
+   "slideshow": true
+  },
+  {
+   "image": "https://egyus.org/assets/consulate-reception-2.jpg",
+   "album": "visits",
+   "caption": {
+    "en": "Community members at the consulate reception",
+    "ar": "أبناء الجالية في حفل القنصلية"
+   },
+   "slideshow": true
+  },
+  {
+   "image": "https://egyus.org/assets/kuwait-national-day-1.jpg",
+   "album": "visits",
+   "caption": {
+    "en": "Kuwait National Day celebration",
+    "ar": "احتفال اليوم الوطني الكويتي"
+   },
+   "slideshow": true
+  },
+  {
+   "image": "https://egyus.org/assets/kuwait-national-day-2.jpg",
+   "album": "visits",
+   "caption": {
+    "en": "Kuwait National Day celebration",
+    "ar": "احتفال اليوم الوطني الكويتي"
+   },
+   "slideshow": true
+  },
+  {
+   "image": "https://egyus.org/assets/pope-tawadros-delegation.jpg",
+   "album": "visits",
+   "caption": {
+    "en": "Delegation with Pope Tawadros II",
+    "ar": "وفد مع البابا تواضروس الثاني"
+   },
+   "slideshow": true
+  },
+  {
+   "image": "https://egyus.org/assets/board-meeting-cairo.jpg",
+   "album": "community",
+   "caption": {
+    "en": "Board meeting in Cairo",
+    "ar": "اجتماع مجلس الإدارة في القاهرة"
+   },
+   "slideshow": true
   }
  ]
 }
