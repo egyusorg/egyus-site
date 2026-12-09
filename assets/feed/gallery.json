@@ -1,0 +1,326 @@
+{
+ "generated": "2026-12-09T06:28:16.402Z",
+ "count": 30,
+ "albums": [
+  {
+   "id": "receptions",
+   "en": "Community Reception",
+   "ar": "حفل استقبال للجالية",
+   "date": "",
+   "dateAr": "",
+   "news": ""
+  },
+  {
+   "id": "forums",
+   "en": "Government–Citizen Dialogue Forum",
+   "ar": "منتدى الحوار بين الحكومة والمواطنين",
+   "date": "",
+   "dateAr": "",
+   "news": "n/dialogue-forum.html"
+  },
+  {
+   "id": "iftar",
+   "en": "Annual Community Iftar",
+   "ar": "الإفطار الجماعي السنوي",
+   "date": "",
+   "dateAr": "",
+   "news": ""
+  },
+  {
+   "id": "gala",
+   "en": "Annual Gala & Awards",
+   "ar": "الحفل السنوي والتكريم",
+   "date": "",
+   "dateAr": "",
+   "news": ""
+  },
+  {
+   "id": "community",
+   "en": "Community Gatherings",
+   "ar": "لقاءات الجالية",
+   "date": "",
+   "dateAr": "",
+   "news": ""
+  },
+  {
+   "id": "visits",
+   "en": "Official Visits",
+   "ar": "الزيارات الرسمية",
+   "date": "",
+   "dateAr": "",
+   "news": ""
+  }
+ ],
+ "photos": [
+  {
+   "image": "https://egyus.org/assets/reception-garden-group.jpg",
+   "album": "receptions",
+   "caption": {
+    "en": "Community reception: group photo at sunset",
+    "ar": "حفل استقبال للجالية: صورة جماعية عند الغروب"
+   },
+   "slideshow": true
+  },
+  {
+   "image": "https://egyus.org/assets/reception-hall.jpg",
+   "album": "receptions",
+   "caption": {
+    "en": "Community reception",
+    "ar": "حفل استقبال للجالية"
+   },
+   "slideshow": true
+  },
+  {
+   "image": "https://egyus.org/assets/reception-patio.jpg",
+   "album": "receptions",
+   "caption": {
+    "en": "Community members at the reception",
+    "ar": "أبناء الجالية خلال حفل الاستقبال"
+   },
+   "slideshow": false
+  },
+  {
+   "image": "https://egyus.org/assets/reception-flags.jpg",
+   "album": "receptions",
+   "caption": {
+    "en": "Under the Egyptian and American flags",
+    "ar": "تحت العلمين المصري والأمريكي"
+   },
+   "slideshow": false
+  },
+  {
+   "image": "https://egyus.org/assets/guests-wide.jpg",
+   "album": "community",
+   "caption": {
+    "en": "Community members and guests together",
+    "ar": "أبناء الجالية وضيوفها معًا"
+   },
+   "slideshow": true
+  },
+  {
+   "image": "https://egyus.org/assets/gala-group.jpg",
+   "album": "gala",
+   "caption": {
+    "en": "Annual gala: group photo",
+    "ar": "الحفل السنوي: صورة جماعية"
+   },
+   "slideshow": true
+  },
+  {
+   "image": "https://egyus.org/assets/table.jpg",
+   "album": "iftar",
+   "caption": {
+    "en": "Annual Community Iftar",
+    "ar": "الإفطار الجماعي السنوي"
+   },
+   "slideshow": true
+  },
+  {
+   "image": "https://egyus.org/assets/festival.jpg",
+   "album": "community",
+   "caption": {
+    "en": "Community festival",
+    "ar": "مهرجان الجالية"
+   },
+   "slideshow": true
+  },
+  {
+   "image": "https://egyus.org/assets/gala-award.jpg",
+   "album": "gala",
+   "caption": {
+    "en": "Award presentation at the gala",
+    "ar": "تسليم جائزة خلال الحفل"
+   },
+   "slideshow": true
+  },
+  {
+   "image": "https://egyus.org/assets/iftar-friends.jpg",
+   "album": "iftar",
+   "caption": {
+    "en": "Friends together at the Annual Community Iftar",
+    "ar": "أصدقاء معًا في الإفطار الجماعي السنوي"
+   },
+   "slideshow": true
+  },
+  {
+   "image": "https://egyus.org/assets/gathering.jpg",
+   "album": "community",
+   "caption": {
+    "en": "Community gathering",
+    "ar": "لقاء الجالية"
+   },
+   "slideshow": true
+  },
+  {
+   "image": "https://egyus.org/assets/greeting.jpg",
+   "album": "community",
+   "caption": {
+    "en": "Warm greetings between community members",
+    "ar": "تحيات دافئة بين أبناء الجالية"
+   },
+   "slideshow": true
+  },
+  {
+   "image": "https://egyus.org/assets/delegation.jpg",
+   "album": "visits",
+   "caption": {
+    "en": "Delegation visit",
+    "ar": "زيارة وفد"
+   },
+   "slideshow": false
+  },
+  {
+   "image": "https://egyus.org/assets/flags-group.jpg",
+   "album": "community",
+   "caption": {
+    "en": "Together under the Egyptian and American flags",
+    "ar": "معًا تحت العلمين المصري والأمريكي"
+   },
+   "slideshow": false
+  },
+  {
+   "image": "https://egyus.org/assets/gala-honor.jpg",
+   "album": "gala",
+   "caption": {
+    "en": "Honoring guests at the gala",
+    "ar": "تكريم الضيوف خلال الحفل"
+   },
+   "slideshow": false
+  },
+  {
+   "image": "https://egyus.org/assets/gala-speech.jpg",
+   "album": "gala",
+   "caption": {
+    "en": "Speech at the annual gala",
+    "ar": "كلمة خلال الحفل السنوي"
+   },
+   "slideshow": false
+  },
+  {
+   "image": "https://egyus.org/assets/honors.jpg",
+   "album": "gala",
+   "caption": {
+    "en": "Honors and recognition",
+    "ar": "تكريم وتقدير"
+   },
+   "slideshow": false
+  },
+  {
+   "image": "https://egyus.org/assets/iftar-couple.jpg",
+   "album": "iftar",
+   "caption": {
+    "en": "Annual Community Iftar",
+    "ar": "الإفطار الجماعي السنوي"
+   },
+   "slideshow": false
+  },
+  {
+   "image": "https://egyus.org/assets/iftar-guests.jpg",
+   "album": "iftar",
+   "caption": {
+    "en": "Guests at the Annual Community Iftar",
+    "ar": "ضيوف الإفطار الجماعي السنوي"
+   },
+   "slideshow": false
+  },
+  {
+   "image": "https://egyus.org/assets/iftar-pair.jpg",
+   "album": "iftar",
+   "caption": {
+    "en": "Annual Community Iftar",
+    "ar": "الإفطار الجماعي السنوي"
+   },
+   "slideshow": false
+  },
+  {
+   "image": "https://egyus.org/assets/iftar-speaker.jpg",
+   "album": "iftar",
+   "caption": {
+    "en": "Remarks at the Annual Community Iftar",
+    "ar": "كلمة خلال الإفطار الجماعي السنوي"
+   },
+   "slideshow": false
+  },
+  {
+   "image": "https://egyus.org/assets/iftar-two.jpg",
+   "album": "iftar",
+   "caption": {
+    "en": "Annual Community Iftar",
+    "ar": "الإفطار الجماعي السنوي"
+   },
+   "slideshow": false
+  },
+  {
+   "image": "https://egyus.org/assets/podium.jpg",
+   "album": "gala",
+   "caption": {
+    "en": "On stage at the annual gala",
+    "ar": "على المنصة خلال الحفل السنوي"
+   },
+   "slideshow": false
+  },
+  {
+   "image": "https://egyus.org/assets/visit.jpg",
+   "album": "visits",
+   "caption": {
+    "en": "Community representatives at an official visit",
+    "ar": "ممثلو الجالية في زيارة رسمية"
+   },
+   "slideshow": false
+  },
+  {
+   "image": "https://egyus.org/assets/hall.jpg",
+   "album": "community",
+   "caption": {
+    "en": "Community hall",
+    "ar": "قاعة اللقاء"
+   },
+   "slideshow": false
+  },
+  {
+   "image": "https://egyus.org/assets/dialogue-forum-1.jpg",
+   "album": "forums",
+   "caption": {
+    "en": "Egypt’s First Government–Citizen Dialogue Forum",
+    "ar": "أول منتدى للحوار بين الحكومة والمواطنين"
+   },
+   "slideshow": false
+  },
+  {
+   "image": "https://egyus.org/assets/dialogue-forum-2.jpg",
+   "album": "forums",
+   "caption": {
+    "en": "Egypt’s First Government–Citizen Dialogue Forum",
+    "ar": "أول منتدى للحوار بين الحكومة والمواطنين"
+   },
+   "slideshow": false
+  },
+  {
+   "image": "https://egyus.org/assets/dialogue-forum-3.jpg",
+   "album": "forums",
+   "caption": {
+    "en": "Egypt’s First Government–Citizen Dialogue Forum",
+    "ar": "أول منتدى للحوار بين الحكومة والمواطنين"
+   },
+   "slideshow": false
+  },
+  {
+   "image": "https://egyus.org/assets/dialogue-forum-4.jpg",
+   "album": "forums",
+   "caption": {
+    "en": "Egypt’s First Government–Citizen Dialogue Forum",
+    "ar": "أول منتدى للحوار بين الحكومة والمواطنين"
+   },
+   "slideshow": false
+  },
+  {
+   "image": "https://egyus.org/assets/dialogue-forum-5.jpg",
+   "album": "forums",
+   "caption": {
+    "en": "Egypt’s First Government–Citizen Dialogue Forum",
+    "ar": "أول منتدى للحوار بين الحكومة والمواطنين"
+   },
+   "slideshow": false
+  }
+ ]
+}

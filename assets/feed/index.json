@@ -1,0 +1,9 @@
+{
+ "generated": "2026-12-09T06:28:16.402Z",
+ "feeds": [
+  "https://egyus.org/assets/feed/news.json",
+  "https://egyus.org/assets/feed/events.json",
+  "https://egyus.org/assets/feed/team.json",
+  "https://egyus.org/assets/feed/gallery.json"
+ ]
+}
