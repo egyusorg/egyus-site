@@ -23,7 +23,7 @@ if (a < 0 || b < 0) throw new Error('roster block not found in team.html');
 const t = new Function('root', html.slice(a, b) + ';return {TEAM:TEAM,AR:AR,ARS:ARS};')({ lang: 'en' });
 const team = t.TEAM.map(m => ({
   name: m[0], role: m[1], group: m[2], city: m[3], bio: m[4], photo: abs(m[5]), order: m[6], state: m[7],
-  section: m[8], sectionLabel: m[9], ar: (t.AR && t.AR[m[0]]) || null
+  section: m[8], sectionLabel: m[9]
 }));
 
 const g = load('gallery-data.js');
@@ -36,7 +36,7 @@ const w = (n, key, arr, extra) => { const obj = Object.assign({ generated: gen, 
   fs.writeFileSync(path.join(out, n + '.js'), 'window.EGY_FEED=window.EGY_FEED||{};window.EGY_FEED.' + n + '=' + JSON.stringify(obj) + ';\n'); };
 w('news', 'items', items.filter(i => i.kind !== 'event'));
 w('events', 'items', items.filter(i => i.kind === 'event'));
-w('team', 'members', team, { states: t.ARS || {} });
+w('team', 'members', team, { states: t.ARS || {}, ar: t.AR || {} });
 w('gallery', 'photos', gallery, { albums: g.EGY_GALLERY_ALBUMS || g.EGY_ALBUMS || [] });
 fs.writeFileSync(path.join(out, 'index.json'), JSON.stringify({ generated: gen, feeds: ['news', 'events', 'team', 'gallery'].map(n => BASE + 'assets/feed/' + n + '.json') }, null, 1));
 console.log('news+media', items.filter(i => i.kind !== 'event').length, '| events', items.filter(i => i.kind === 'event').length, '| team', team.length, '| gallery', gallery.length);
