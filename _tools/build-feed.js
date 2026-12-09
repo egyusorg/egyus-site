@@ -1,0 +1,39 @@
+/* Builds the shared content feed for egyus.org and the EGYus app.
+   Usage (from the site folder):  node _tools/build-feed.js
+   Reads  : news-data.js, gallery-data.js, team.html   (the only places content is edited)
+   Writes : assets/feed/news.json, events.json, team.json, gallery.json, index.json
+   Live at: https://egyus.org/assets/feed/<name>.json  (deployed with the site) */
+const fs = require('fs'), path = require('path');
+const root = path.join(__dirname, '..');
+const BASE = 'https://egyus.org/';
+const abs = (p) => !p ? '' : /^https?:/.test(p) ? p : BASE + p.replace(/^\//, '');
+const load = (f) => { const w = {}; new Function('window', fs.readFileSync(path.join(root, f), 'utf8'))(w); return w; };
+
+const items = load('news-data.js').EGY_NEWS.filter(n => !n.sample).map(n => ({
+  kind: n.k, date: n.d || '', title: { en: n.t || '', ar: n.ta || '' }, text: { en: n.x || '', ar: n.xa || '' },
+  image: abs(n.img), share: abs(n.share), photos: (n.photos || []).map(abs),
+  credit: { en: n.credit || '', ar: n.credita || '' }, link: n.link || '', where: n.where || '',
+  page: n.page ? abs(n.page) : ''
+}));
+
+const html = fs.readFileSync(path.join(root, 'team.html'), 'utf8');
+const a = html.indexOf("var W='West Coast Team'"), b = html.indexOf('function face(');
+if (a < 0 || b < 0) throw new Error('roster block not found in team.html');
+const t = new Function('root', html.slice(a, b) + ';return {TEAM:TEAM,AR:AR,ARS:ARS};')({ lang: 'en' });
+const team = t.TEAM.map(m => ({
+  name: m[0], role: m[1], group: m[2], city: m[3], bio: m[4], photo: abs(m[5]), order: m[6], state: m[7],
+  section: m[8], sectionLabel: m[9], ar: (t.AR && t.AR[m[0]]) || null
+}));
+
+const g = load('gallery-data.js');
+const gallery = (g.EGY_GALLERY || []).map(r => ({ image: abs('assets/' + r[0]), album: r[1], caption: { en: r[2] || '', ar: r[3] || '' }, slideshow: !!r[4] }));
+
+const out = path.join(root, 'assets', 'feed'); fs.mkdirSync(out, { recursive: true });
+const gen = new Date().toISOString();
+const w = (n, key, arr, extra) => fs.writeFileSync(path.join(out, n + '.json'), JSON.stringify(Object.assign({ generated: gen, count: arr.length }, extra || {}, { [key]: arr }), null, 1));
+w('news', 'items', items.filter(i => i.kind !== 'event'));
+w('events', 'items', items.filter(i => i.kind === 'event'));
+w('team', 'members', team, { states: t.ARS || {} });
+w('gallery', 'photos', gallery, { albums: g.EGY_GALLERY_ALBUMS || g.EGY_ALBUMS || [] });
+fs.writeFileSync(path.join(out, 'index.json'), JSON.stringify({ generated: gen, feeds: ['news', 'events', 'team', 'gallery'].map(n => BASE + 'assets/feed/' + n + '.json') }, null, 1));
+console.log('news+media', items.filter(i => i.kind !== 'event').length, '| events', items.filter(i => i.kind === 'event').length, '| team', team.length, '| gallery', gallery.length);
