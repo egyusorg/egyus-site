@@ -2,5 +2,3 @@ User-agent: *
 Allow: /
 
 Sitemap: https://egyus.org/sitemap.xml
-
-# deployed from GitHub
