@@ -613,8 +613,9 @@ img[src$="iftar-pair.jpg"]{object-position:50% 9%!important}
     ['visit.jpg','Egyptians United in USA community event']
   ];
   (function(){var reel=document.getElementById('reel'),strip=document.getElementById('strip');if(!reel)return;
-    function fig(p){return '<figure><img src="assets/'+p[0]+'" alt="'+p[1]+'"'+(p[2]?' style="object-position:'+p[2]+'"':'')+' loading="lazy" draggable="false"></figure>'}
-    var one=PHOTOS.map(fig).join('');strip.innerHTML=one+one.replace(/<figure>/g,'<figure aria-hidden="true">');
+    function fig(p){return '<figure><img src="'+(p[0].indexOf('/')>-1?p[0]:'assets/'+p[0])+'" alt="'+p[1]+'"'+(p[2]?' style="object-position:'+p[2]+'"':'')+' loading="lazy" draggable="false"></figure>'}
+    var LIST=(window.EGYPool&&EGYPool.all.length>3)?EGYPool.shuffle(EGYPool.all).map(function(s){return[s,EGYPool.alt(s)]}):PHOTOS;
+    var one=LIST.map(fig).join('');strip.innerHTML=one+one.replace(/<figure>/g,'<figure aria-hidden="true">');
     var pos=0,last=0,hold=false,vis=false,down=false,sx=0,sl=0,SPEED=42;
     function half(){return strip.scrollWidth/2+7}
     function tick(ts){if(!last)last=ts;var dt=Math.min(.05,(ts-last)/1000);last=ts;

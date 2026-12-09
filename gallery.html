@@ -441,7 +441,7 @@ html[dir="rtl"] .cfdots button.on::after{transform-origin:100% 50%}
   var rz;addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(function(){var c=si;si=-1;show(c,1);ringSize()},250)});
 
   /* ---- 3D ring ---- */
-  var RG=DATA.slice(0,14),r3=document.getElementById('r3ring'),r3s=document.getElementById('r3stage'),r3cap=document.getElementById('r3cap'),rglow=document.getElementById('rglow'),RN=RG.length,rang=0,rvel=.12,rfront=-1,rvis=false,rmoved=false;
+  var RG=(window.EGYPool?EGYPool.shuffle(DATA):DATA).slice(0,14),r3=document.getElementById('r3ring'),r3s=document.getElementById('r3stage'),r3cap=document.getElementById('r3cap'),rglow=document.getElementById('rglow'),RN=RG.length,rang=0,rvel=.12,rfront=-1,rvis=false,rmoved=false;
   r3.innerHTML=RG.map(function(p,i){return '<button type="button" data-r="'+i+'" aria-label="'+esc(alt(p))+'"><img src="'+src(p)+'" alt="" loading="lazy"></button>'}).join('');
   function ringSize(){var w=Math.min(innerWidth*(innerWidth<700?.56:.26),360);r3.style.setProperty('--w',w+'px');var R=Math.round(w/2/Math.tan(Math.PI/RN)*1.08);r3.setAttribute('data-rad',R);
     [].forEach.call(r3.children,function(b,i){b.style.transform='rotateY('+(i*360/RN)+'deg) translateZ('+R+'px)'})}
