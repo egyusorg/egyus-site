@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-09T06:28:16.402Z",
+ "generated": "2026-12-09T07:12:18.737Z",
  "count": 46,
  "states": {
   "California": "كاليفورنيا",
@@ -13,6 +13,27 @@
   "Oregon": "أوريغون",
   "Washington": "واشنطن"
  },
+ "ar": {
+  "President": "رئيس الاتحاد",
+  "Secretary General": "الأمين العام",
+  "General Secretary": "السكرتير العام",
+  "State Representative": "ممثل الولاية",
+  "Deputy State Representative": "نائب ممثل الولاية",
+  "Regional Representative": "ممثل إقليمي",
+  "Chairwoman, Investment & Finance Committee": "رئيسة لجنة الاستثمار والتمويل",
+  "Chairman, Tourism Committee": "رئيس لجنة السياحة",
+  "General Coordinator, East Coast Media Committee": "المنسق العام للجنة الإعلام بالساحل الشرقي",
+  "Media Communications Advisor": "مستشار الاتصال الإعلامي",
+  "Vice President": "نائب الرئيس",
+  "Vice President, West Coast": "نائب الرئيس، الساحل الغربي",
+  "Vice President, East Coast": "نائب الرئيس، الساحل الشرقي",
+  "Board of Directors": "عضو مجلس الإدارة",
+  "West Coast Team": "فريق الساحل الغربي",
+  "East Coast Team": "فريق الساحل الشرقي",
+  "Executive Leadership": "القيادة التنفيذية",
+  "State Representatives": "ممثلو الولايات",
+  "Committees & Advisors": "اللجان والمستشارون"
+ },
  "members": [
   {
    "name": "Rafat Salib",
@@ -24,8 +45,7 @@
    "order": 0,
    "state": "CA",
    "section": "exec",
-   "sectionLabel": "Executive Leadership",
-   "ar": null
+   "sectionLabel": "Executive Leadership"
   },
   {
    "name": "Hesham Sitita",
@@ -37,8 +57,7 @@
    "order": 1,
    "state": "CA",
    "section": "exec",
-   "sectionLabel": "Executive Leadership",
-   "ar": null
+   "sectionLabel": "Executive Leadership"
   },
   {
    "name": "Esam Yousif",
@@ -50,8 +69,7 @@
    "order": 2,
    "state": "NJ",
    "section": "exec",
-   "sectionLabel": "Executive Leadership",
-   "ar": null
+   "sectionLabel": "Executive Leadership"
   },
   {
    "name": "Dr. Farouk El-Baz",
@@ -63,8 +81,7 @@
    "order": 3,
    "state": "CA",
    "section": "board",
-   "sectionLabel": "West Coast Team",
-   "ar": null
+   "sectionLabel": "West Coast Team"
   },
   {
    "name": "Heidi Saad",
@@ -76,8 +93,7 @@
    "order": 4,
    "state": "CA",
    "section": "board",
-   "sectionLabel": "West Coast Team",
-   "ar": null
+   "sectionLabel": "West Coast Team"
   },
   {
    "name": "Ehab Zenga",
@@ -89,8 +105,7 @@
    "order": 5,
    "state": "CA",
    "section": "board",
-   "sectionLabel": "West Coast Team",
-   "ar": null
+   "sectionLabel": "West Coast Team"
   },
   {
    "name": "Mahmoud Kabeel",
@@ -102,8 +117,7 @@
    "order": 6,
    "state": "CA",
    "section": "board",
-   "sectionLabel": "West Coast Team",
-   "ar": null
+   "sectionLabel": "West Coast Team"
   },
   {
    "name": "Essam Iskander",
@@ -115,8 +129,7 @@
    "order": 7,
    "state": "CA",
    "section": "board",
-   "sectionLabel": "West Coast Team",
-   "ar": null
+   "sectionLabel": "West Coast Team"
   },
   {
    "name": "Ashraf Aziz",
@@ -128,8 +141,7 @@
    "order": 8,
    "state": "CA",
    "section": "exec",
-   "sectionLabel": "Executive Leadership",
-   "ar": null
+   "sectionLabel": "Executive Leadership"
   },
   {
    "name": "Amany Gobran",
@@ -141,8 +153,7 @@
    "order": 9,
    "state": "CA",
    "section": "comm",
-   "sectionLabel": "Committees & Advisors",
-   "ar": null
+   "sectionLabel": "Committees & Advisors"
   },
   {
    "name": "Hesham Gaber",
@@ -154,8 +165,7 @@
    "order": 10,
    "state": "CA",
    "section": "exec",
-   "sectionLabel": "Executive Leadership",
-   "ar": null
+   "sectionLabel": "Executive Leadership"
   },
   {
    "name": "Tarek Hassanein, MD",
@@ -167,8 +177,7 @@
    "order": 11,
    "state": "CA",
    "section": "board",
-   "sectionLabel": "West Coast Team",
-   "ar": null
+   "sectionLabel": "West Coast Team"
   },
   {
    "name": "Hesham El-Askary",
@@ -180,8 +189,7 @@
    "order": 12,
    "state": "CA",
    "section": "board",
-   "sectionLabel": "West Coast Team",
-   "ar": null
+   "sectionLabel": "West Coast Team"
   },
   {
    "name": "Dr. Hisham El Seify",
@@ -193,8 +201,7 @@
    "order": 13,
    "state": "CA",
    "section": "board",
-   "sectionLabel": "West Coast Team",
-   "ar": null
+   "sectionLabel": "West Coast Team"
   },
   {
    "name": "Wagih Georgy",
@@ -206,8 +213,7 @@
    "order": 14,
    "state": "CA",
    "section": "board",
-   "sectionLabel": "West Coast Team",
-   "ar": null
+   "sectionLabel": "West Coast Team"
   },
   {
    "name": "Wael Loutfalla",
@@ -219,8 +225,7 @@
    "order": 15,
    "state": "CA",
    "section": "board",
-   "sectionLabel": "West Coast Team",
-   "ar": null
+   "sectionLabel": "West Coast Team"
   },
   {
    "name": "Adel Eldahmy",
@@ -232,8 +237,7 @@
    "order": 16,
    "state": "CA",
    "section": "board",
-   "sectionLabel": "West Coast Team",
-   "ar": null
+   "sectionLabel": "West Coast Team"
   },
   {
    "name": "Gihan L. Thomas",
@@ -245,8 +249,7 @@
    "order": 17,
    "state": "CA",
    "section": "board",
-   "sectionLabel": "West Coast Team",
-   "ar": null
+   "sectionLabel": "West Coast Team"
   },
   {
    "name": "Mina Morcos",
@@ -258,8 +261,7 @@
    "order": 18,
    "state": "MA",
    "section": "board",
-   "sectionLabel": "East Coast Team",
-   "ar": null
+   "sectionLabel": "East Coast Team"
   },
   {
    "name": "Dr. Shereen El Naggar",
@@ -271,8 +273,7 @@
    "order": 19,
    "state": "NC",
    "section": "board",
-   "sectionLabel": "East Coast Team",
-   "ar": null
+   "sectionLabel": "East Coast Team"
   },
   {
    "name": "Dr. Mohamed Tharwat",
@@ -284,8 +285,7 @@
    "order": 20,
    "state": "AZ",
    "section": "board",
-   "sectionLabel": "East Coast Team",
-   "ar": null
+   "sectionLabel": "East Coast Team"
   },
   {
    "name": "Dr. Emad Basha",
@@ -297,8 +297,7 @@
    "order": 21,
    "state": "OR",
    "section": "rep",
-   "sectionLabel": "State Representatives",
-   "ar": null
+   "sectionLabel": "State Representatives"
   },
   {
    "name": "Mamdouh William",
@@ -310,8 +309,7 @@
    "order": 22,
    "state": "OH",
    "section": "board",
-   "sectionLabel": "East Coast Team",
-   "ar": null
+   "sectionLabel": "East Coast Team"
   },
   {
    "name": "Dr. Ashley Ansara",
@@ -323,8 +321,7 @@
    "order": 23,
    "state": "FL",
    "section": "board",
-   "sectionLabel": "East Coast Team",
-   "ar": null
+   "sectionLabel": "East Coast Team"
   },
   {
    "name": "Dr. Eman",
@@ -336,8 +333,7 @@
    "order": 24,
    "state": "MA",
    "section": "board",
-   "sectionLabel": "East Coast Team",
-   "ar": null
+   "sectionLabel": "East Coast Team"
   },
   {
    "name": "Basim Ayoub, MD",
@@ -349,8 +345,7 @@
    "order": 25,
    "state": "NC",
    "section": "board",
-   "sectionLabel": "East Coast Team",
-   "ar": null
+   "sectionLabel": "East Coast Team"
   },
   {
    "name": "Aly Elmanasterly",
@@ -362,8 +357,7 @@
    "order": 26,
    "state": "FL",
    "section": "comm",
-   "sectionLabel": "Committees & Advisors",
-   "ar": null
+   "sectionLabel": "Committees & Advisors"
   },
   {
    "name": "Essameldin Mohamad",
@@ -375,8 +369,7 @@
    "order": 27,
    "state": "NY",
    "section": "board",
-   "sectionLabel": "East Coast Team",
-   "ar": null
+   "sectionLabel": "East Coast Team"
   },
   {
    "name": "Samuel Maragy",
@@ -388,8 +381,7 @@
    "order": 28,
    "state": "NJ",
    "section": "board",
-   "sectionLabel": "East Coast Team",
-   "ar": null
+   "sectionLabel": "East Coast Team"
   },
   {
    "name": "Hassan Ali",
@@ -401,8 +393,7 @@
    "order": 29,
    "state": "IL",
    "section": "rep",
-   "sectionLabel": "State Representatives",
-   "ar": null
+   "sectionLabel": "State Representatives"
   },
   {
    "name": "Mohib Raid",
@@ -414,8 +405,7 @@
    "order": 30,
    "state": "",
    "section": "board",
-   "sectionLabel": "East Coast Team",
-   "ar": null
+   "sectionLabel": "East Coast Team"
   },
   {
    "name": "Nadia Henery",
@@ -427,8 +417,7 @@
    "order": 31,
    "state": "",
    "section": "board",
-   "sectionLabel": "East Coast Team",
-   "ar": null
+   "sectionLabel": "East Coast Team"
   },
   {
    "name": "Mac Sharkawy",
@@ -440,8 +429,7 @@
    "order": 32,
    "state": "NY",
    "section": "board",
-   "sectionLabel": "East Coast Team",
-   "ar": null
+   "sectionLabel": "East Coast Team"
   },
   {
    "name": "Dr. Gamal Mousa",
@@ -453,8 +441,7 @@
    "order": 33,
    "state": "NY",
    "section": "rep",
-   "sectionLabel": "State Representatives",
-   "ar": null
+   "sectionLabel": "State Representatives"
   },
   {
    "name": "Dr. Silvana Mikhail",
@@ -466,8 +453,7 @@
    "order": 34,
    "state": "NY",
    "section": "rep",
-   "sectionLabel": "State Representatives",
-   "ar": null
+   "sectionLabel": "State Representatives"
   },
   {
    "name": "Adel Soliman",
@@ -479,8 +465,7 @@
    "order": 35,
    "state": "NJ",
    "section": "rep",
-   "sectionLabel": "State Representatives",
-   "ar": null
+   "sectionLabel": "State Representatives"
   },
   {
    "name": "Dr. Hany Gerges",
@@ -492,8 +477,7 @@
    "order": 36,
    "state": "FL",
    "section": "rep",
-   "sectionLabel": "State Representatives",
-   "ar": null
+   "sectionLabel": "State Representatives"
   },
   {
    "name": "George Hanna",
@@ -505,8 +489,7 @@
    "order": 37,
    "state": "TN",
    "section": "rep",
-   "sectionLabel": "State Representatives",
-   "ar": null
+   "sectionLabel": "State Representatives"
   },
   {
    "name": "Fady Wahba",
@@ -518,8 +501,7 @@
    "order": 38,
    "state": "TN",
    "section": "rep",
-   "sectionLabel": "State Representatives",
-   "ar": null
+   "sectionLabel": "State Representatives"
   },
   {
    "name": "Mohamed Medhat",
@@ -531,8 +513,7 @@
    "order": 39,
    "state": "PA",
    "section": "rep",
-   "sectionLabel": "State Representatives",
-   "ar": null
+   "sectionLabel": "State Representatives"
   },
   {
    "name": "Beshoy Elkomos Ephraim",
@@ -544,8 +525,7 @@
    "order": 40,
    "state": "PA",
    "section": "rep",
-   "sectionLabel": "State Representatives",
-   "ar": null
+   "sectionLabel": "State Representatives"
   },
   {
    "name": "Ahmed Abdallah Abdelhamid",
@@ -557,8 +537,7 @@
    "order": 41,
    "state": "PA",
    "section": "rep",
-   "sectionLabel": "State Representatives",
-   "ar": null
+   "sectionLabel": "State Representatives"
   },
   {
    "name": "Akram Abdelmaseeh",
@@ -570,8 +549,7 @@
    "order": 42,
    "state": "GA",
    "section": "rep",
-   "sectionLabel": "State Representatives",
-   "ar": null
+   "sectionLabel": "State Representatives"
   },
   {
    "name": "Dina Gerges",
@@ -583,8 +561,7 @@
    "order": 43,
    "state": "WA",
    "section": "rep",
-   "sectionLabel": "State Representatives",
-   "ar": null
+   "sectionLabel": "State Representatives"
   },
   {
    "name": "Magdy Saadallah",
@@ -596,8 +573,7 @@
    "order": 44,
    "state": "",
    "section": "comm",
-   "sectionLabel": "Committees & Advisors",
-   "ar": null
+   "sectionLabel": "Committees & Advisors"
   },
   {
    "name": "Mira Victor",
@@ -609,8 +585,7 @@
    "order": 45,
    "state": "",
    "section": "comm",
-   "sectionLabel": "Committees & Advisors",
-   "ar": null
+   "sectionLabel": "Committees & Advisors"
   }
  ]
 }
