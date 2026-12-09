@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-09T07:12:18.737Z",
+ "generated": "2026-12-09T07:34:48.961Z",
  "count": 46,
  "states": {
   "California": "كاليفورنيا",
@@ -33,6 +33,30 @@
   "Executive Leadership": "القيادة التنفيذية",
   "State Representatives": "ممثلو الولايات",
   "Committees & Advisors": "اللجان والمستشارون"
+ },
+ "presence": [
+  "TX",
+  "MI",
+  "VA",
+  "IN",
+  "MD",
+  "MO",
+  "WI",
+  "CO",
+  "MN",
+  "SC",
+  "AL",
+  "LA",
+  "KY",
+  "OK",
+  "CT",
+  "UT",
+  "IA"
+ ],
+ "stats": {
+  "members": 46,
+  "states": 31,
+  "reps": 31
  },
  "members": [
   {
