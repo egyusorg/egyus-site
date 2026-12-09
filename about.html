@@ -289,6 +289,7 @@ html[dir="rtl"] .yrs .arrow{transform-origin:right;background:linear-gradient(27
 </footer>
 
 
+<script src="gallery-data.js"></script><script src="assets/egy-pool.js"></script>
 <script>
 (function(){
   var root=document.documentElement;root.classList.add('js');
@@ -312,7 +313,9 @@ html[dir="rtl"] .yrs .arrow{transform-origin:right;background:linear-gradient(27
   nav.addEventListener('click',function(e){if(e.target.tagName==='A'){nav.classList.remove('open');menu.setAttribute('aria-expanded',false)}});
   /* story photos with countdown border */
   var sf=document.getElementById('sfig'),im=[].slice.call(sf.querySelectorAll('img')),si=0;
-  function nextP(){var n=(si+1)%im.length;if(im[n].complete&&im[n].naturalWidth){im[si].classList.remove('on');im[n].classList.add('on');si=n}
+  if(window.EGYPool&&EGYPool.all.length>3){im[0].src=EGYPool.picker('about0').next()}
+  var PK=window.EGYPool&&EGYPool.all.length>3?EGYPool.picker('about'):null;
+  function nextP(){if(PK){var n=(si+1)%im.length,h=im[n],src=PK.next();h.onload=function(){h.onload=null;im[si].classList.remove('on');h.classList.add('on');si=n};h.alt=EGYPool.alt(src);h.src=src}else{var n=(si+1)%im.length;if(im[n].complete&&im[n].naturalWidth){im[si].classList.remove('on');im[n].classList.add('on');si=n}}
     sf.classList.remove('run');void sf.offsetWidth;sf.classList.add('run')}
   if(!still){sf.classList.add('run');setInterval(nextP,6000)}
   /* highlight passes across the three cards */

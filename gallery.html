@@ -377,6 +377,7 @@ html[dir="rtl"] .cfdots button.on::after{transform-origin:100% 50%}
 
 
 <script src="gallery-data.js"></script>
+<script src="assets/egy-pool.js"></script>
 <script>
 (function(){
   var root=document.documentElement;root.classList.add('js');
@@ -408,7 +409,7 @@ html[dir="rtl"] .cfdots button.on::after{transform-origin:100% 50%}
   function alt(p){return cap(p)||(AR()?'صورة من فعاليات الاتحاد العام للمصريين في امريكا':'Egyptians United in USA community photo')}
 
   /* ---- slideshow: modern slice transitions ---- */
-  var SL=DATA.filter(function(p){return p.s});if(SL.length<3)SL=DATA.slice(0,10);SL=SL.slice(0,12);
+  var SL=DATA.filter(function(p){return p.s});if(SL.length<30)SL=DATA.slice();SL=(window.EGYPool?EGYPool.shuffle(SL):SL);
   var slides=document.getElementById('slides'),thumbs=document.getElementById('thumbs'),sTag=document.getElementById('sTag'),sCap=document.getElementById('sCap'),sPlay=document.getElementById('sPlay'),stage=document.getElementById('stage'),hcap=document.getElementById('hcap'),hnum=document.getElementById('hnum');
   var si=-1,playing=!still,over=false,st=0,DUR=6000,SN=innerWidth<700?5:7,DIM={};
   thumbs.innerHTML=SL.map(function(p,i){return '<button type="button" role="tab" data-t="'+i+'" aria-label="Photo '+(i+1)+'"></button>'}).join('');

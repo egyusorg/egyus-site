@@ -32,7 +32,20 @@ window.EGY_GALLERY=[
   ['dialogue-forum-2.jpg','forums','Egypt’s First Government–Citizen Dialogue Forum','أول منتدى للحوار بين الحكومة والمواطنين'],
   ['dialogue-forum-3.jpg','forums','Egypt’s First Government–Citizen Dialogue Forum','أول منتدى للحوار بين الحكومة والمواطنين'],
   ['dialogue-forum-4.jpg','forums','Egypt’s First Government–Citizen Dialogue Forum','أول منتدى للحوار بين الحكومة والمواطنين'],
-  ['dialogue-forum-5.jpg','forums','Egypt’s First Government–Citizen Dialogue Forum','أول منتدى للحوار بين الحكومة والمواطنين']
+  ['dialogue-forum-5.jpg','forums','Egypt’s First Government–Citizen Dialogue Forum','أول منتدى للحوار بين الحكومة والمواطنين'],
+  ['gala-banquet-hall.jpg','gala','Guests at the gala dinner','ضيوف العشاء السنوي',true],
+  ['gala-guests-five.jpg','gala','Guests at the gala','ضيوف الحفل السنوي',true],
+  ['gala-podium-award.jpg','gala','On stage at the gala','على المنصة خلال الحفل السنوي',true],
+  ['gala-podium-speech.jpg','gala','Remarks at the gala','كلمة خلال الحفل السنوي',true],
+  ['gala-stage-honors.jpg','gala','Honorees on stage','تكريم على المنصة',true],
+  ['women-leaders-group.jpg','gala','Women leaders of the community','سيدات قياديات من أبناء الجالية',true],
+  ['interfaith-guests.jpg','gala','Guests of different faiths at the same table','ضيوف من مختلف الأديان على مائدة واحدة',true],
+  ['consulate-reception-1.jpg','visits','Reception at the consulate','حفل استقبال في القنصلية',true],
+  ['consulate-reception-2.jpg','visits','Community members at the consulate reception','أبناء الجالية في حفل القنصلية',true],
+  ['kuwait-national-day-1.jpg','visits','Kuwait National Day celebration','احتفال اليوم الوطني الكويتي',true],
+  ['kuwait-national-day-2.jpg','visits','Kuwait National Day celebration','احتفال اليوم الوطني الكويتي',true],
+  ['pope-tawadros-delegation.jpg','visits','Delegation with Pope Tawadros II','وفد مع البابا تواضروس الثاني',true],
+  ['board-meeting-cairo.jpg','community','Board meeting in Cairo','اجتماع مجلس الإدارة في القاهرة',true],
 ];
 
 /* Albums, newest first. The order here is the order on the page. To add an event: add one line at the TOP,

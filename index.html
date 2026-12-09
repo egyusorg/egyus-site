@@ -65,7 +65,7 @@ html[dir="rtl"].js .wipe{clip-path:inset(0 0 0 100%)}html[dir="rtl"].js .wipe.in
 .foot .ab b{display:block;font:700 12px/1.2 "Outfit",sans-serif;color:#fff}
 .foot a.ab{opacity:1;cursor:pointer}.foot a.ab:hover{border-color:var(--gold);background:#16130A}
 </style>
-<script src="assets/intro.js"></script>
+<script src="gallery-data.js"></script><script src="assets/egy-pool.js"></script><script src="assets/intro.js"></script>
 </head>
 <body>
 
@@ -502,9 +502,17 @@ img[src$="iftar-pair.jpg"]{object-position:50% 9%!important}
   if(still){var hv=document.getElementById('hv');if(hv.pause){hv.removeAttribute('autoplay');hv.pause()}}
   /* rotating photos: every picture on the page changes */
   [].forEach.call(document.querySelectorAll('[data-rot]'),function(box,bi){
+    var P=window.EGYPool,pk=P&&P.all.length>3?P.picker('rot'+bi):null;
     var first=box.querySelector('img'),imgs=[first];box.classList.add('rot');first.classList.add('on');
-    box.dataset.rot.split(',').forEach(function(src){var im=document.createElement('img');im.src=src;im.alt='';if(first.dataset.par)im.dataset.par=first.dataset.par;first.parentNode.insertBefore(im,first.nextSibling);imgs.push(im)});
-    if(still)return;var k=0;setTimeout(function(){setInterval(function(){var n=(k+1)%imgs.length;if(!(imgs[n].complete&&imgs[n].naturalWidth))return;imgs[k].classList.remove('on');k=n;imgs[k].classList.add('on')},+box.dataset.every||5500)},bi*900);
+    if(pk){var s0=pk.next();first.src=s0;first.alt=P.alt(s0);
+      var im2=document.createElement('img');im2.alt='';first.parentNode.insertBefore(im2,first.nextSibling);imgs.push(im2)}
+    else box.dataset.rot.split(',').forEach(function(src){var im=document.createElement('img');im.src=src;im.alt='';first.parentNode.insertBefore(im,first.nextSibling);imgs.push(im)});
+    if(still)return;var k=0;
+    setTimeout(function(){setInterval(function(){
+      if(document.hidden)return;
+      if(pk){var h=imgs[1-k],src=pk.next();h.onload=function(){h.onload=null;imgs[k].classList.remove('on');k=1-k;imgs[k].classList.add('on')};h.alt=P.alt(src);h.src=src}
+      else{var n=(k+1)%imgs.length;if(!(imgs[n].complete&&imgs[n].naturalWidth))return;imgs[k].classList.remove('on');k=n;imgs[k].classList.add('on')}
+    },+box.dataset.every||5500)},bi*2300);
   });
   /* board spotlight: one member every 10 seconds, through the whole team */
   var W='West Coast Team',E='East Coast Team',LA='Los Angeles, California',BD='Board of Directors';
@@ -651,9 +659,10 @@ img[src$="iftar-pair.jpg"]{object-position:50% 9%!important}
     setInterval(function(){if(over||!vis)return;cs.forEach(function(c){c.classList.remove('hot')});i=(i+1)%cs.length;cs[i].classList.add('hot')},2200)})();
   window.__egyRefresh=function(){heroLang();showMember();drawNews()};
   /* who we are: three panels that take turns, each with its own photo */
-  var its=[].slice.call(document.querySelectorAll('#acc .it')),pim=[].slice.call(document.querySelectorAll('#pfig img')),ptag=document.getElementById('ptag'),pi=0,pt;
+  var its=[].slice.call(document.querySelectorAll('#acc .it')),pim=[].slice.call(document.querySelectorAll('#pfig img')),ptag=document.getElementById('ptag'),pi=0,pt,PK=window.EGYPool?EGYPool.picker('pfig'):null;
   function pick(i){pi=(i+its.length)%its.length;
     its.forEach(function(b,k){b.classList.remove('on');b.setAttribute('aria-expanded',k===pi)});void its[pi].offsetWidth;its[pi].classList.add('on');
+    if(window.EGYPool&&EGYPool.all.length>3&&pim[pi]&&!pim[pi].classList.contains('on')){var ps=PK.next();pim[pi].src=ps;pim[pi].alt=EGYPool.alt(ps)}
     pim.forEach(function(im,k){im.classList.toggle('on',k===pi)});ptag.textContent='0'+(pi+1)+' / 0'+its.length;
     var pf=document.getElementById('pfig');pf.classList.remove('run');void pf.offsetWidth;
     clearTimeout(pt);if(!still){pf.classList.add('run');pt=setTimeout(function(){pick(pi+1)},7000)}}
