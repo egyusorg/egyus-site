@@ -1,6 +1,6 @@
 /* Builds the shared content feed for egyus.org and the EGYus app.
    Usage (from the site folder):  node _tools/build-feed.js
-   Reads  : news-data.js, gallery-data.js, team.html   (the only places content is edited)
+   Reads  : news-data.js, gallery-data.js, team.html, _tools/site-facts.json   (the only places content is edited)
    Writes : assets/feed/<name>.json and <name>.js for news, events, team, gallery (+ index.json)
            .js files set window.EGY_FEED.<name>, so the app can load them with a <script> tag (no CORS needed)
    Live at: https://egyus.org/assets/feed/<name>.json  (deployed with the site) */
@@ -36,7 +36,11 @@ const w = (n, key, arr, extra) => { const obj = Object.assign({ generated: gen, 
   fs.writeFileSync(path.join(out, n + '.js'), 'window.EGY_FEED=window.EGY_FEED||{};window.EGY_FEED.' + n + '=' + JSON.stringify(obj) + ';\n'); };
 w('news', 'items', items.filter(i => i.kind !== 'event'));
 w('events', 'items', items.filter(i => i.kind === 'event'));
-w('team', 'members', team, { states: t.ARS || {}, ar: t.AR || {} });
+const facts = JSON.parse(fs.readFileSync(path.join(__dirname, 'site-facts.json'), 'utf8'));
+const memberStates = new Set(team.map(m => m.state).filter(Boolean));
+const litStates = new Set([...memberStates, ...facts.presenceStates]).size;
+if (litStates !== facts.stats.states) console.warn('WARNING: member states + presence states = ' + litStates + ' but stats.states = ' + facts.stats.states);
+w('team', 'members', team, { states: t.ARS || {}, ar: t.AR || {}, presence: facts.presenceStates, stats: { members: team.length, states: facts.stats.states, reps: facts.stats.reps } });
 w('gallery', 'photos', gallery, { albums: g.EGY_GALLERY_ALBUMS || g.EGY_ALBUMS || [] });
 fs.writeFileSync(path.join(out, 'index.json'), JSON.stringify({ generated: gen, feeds: ['news', 'events', 'team', 'gallery'].map(n => BASE + 'assets/feed/' + n + '.json') }, null, 1));
 console.log('news+media', items.filter(i => i.kind !== 'event').length, '| events', items.filter(i => i.kind === 'event').length, '| team', team.length, '| gallery', gallery.length);

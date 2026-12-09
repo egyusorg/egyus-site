@@ -1,0 +1,5 @@
+{
+  "note": "Facts shown on the app map and counters that team.html does not carry. Edit here, then run node _tools/build-feed.js and commit the feed files.",
+  "presenceStates": ["TX","MI","VA","IN","MD","MO","WI","CO","MN","SC","AL","LA","KY","OK","CT","UT","IA"],
+  "stats": { "states": 31, "reps": 31 }
+}
