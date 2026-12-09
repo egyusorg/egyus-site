@@ -128,7 +128,7 @@ function egyIntroRun(forceK, forceAll) {
 
     var last = -1;
     try { last = parseInt(localStorage.getItem('egy-intro') || '-1', 10); } catch (e) {}
-    var k; if (typeof forceK === 'number') { k = forceK; } else { do { k = Math.floor(Math.random() * S.length); } while (k === last && S.length > 1); }
+    var k; if (typeof forceK === 'number') { k = forceK; } else if (last >= 0 && last < S.length) { k = (last + 1) % S.length; } else { k = Math.floor(Date.now() / 30000) % S.length; }
     try { localStorage.setItem('egy-intro', String(k)); } catch (e) {}
     var sc = S[k];
 
