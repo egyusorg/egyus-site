@@ -1,7 +1,8 @@
 /* Builds the shared content feed for egyus.org and the EGYus app.
    Usage (from the site folder):  node _tools/build-feed.js
    Reads  : news-data.js, gallery-data.js, team.html   (the only places content is edited)
-   Writes : assets/feed/news.json, events.json, team.json, gallery.json, index.json
+   Writes : assets/feed/<name>.json and <name>.js for news, events, team, gallery (+ index.json)
+           .js files set window.EGY_FEED.<name>, so the app can load them with a <script> tag (no CORS needed)
    Live at: https://egyus.org/assets/feed/<name>.json  (deployed with the site) */
 const fs = require('fs'), path = require('path');
 const root = path.join(__dirname, '..');
@@ -30,7 +31,9 @@ const gallery = (g.EGY_GALLERY || []).map(r => ({ image: abs('assets/' + r[0]), 
 
 const out = path.join(root, 'assets', 'feed'); fs.mkdirSync(out, { recursive: true });
 const gen = new Date().toISOString();
-const w = (n, key, arr, extra) => fs.writeFileSync(path.join(out, n + '.json'), JSON.stringify(Object.assign({ generated: gen, count: arr.length }, extra || {}, { [key]: arr }), null, 1));
+const w = (n, key, arr, extra) => { const obj = Object.assign({ generated: gen, count: arr.length }, extra || {}, { [key]: arr });
+  fs.writeFileSync(path.join(out, n + '.json'), JSON.stringify(obj, null, 1));
+  fs.writeFileSync(path.join(out, n + '.js'), 'window.EGY_FEED=window.EGY_FEED||{};window.EGY_FEED.' + n + '=' + JSON.stringify(obj) + ';\n'); };
 w('news', 'items', items.filter(i => i.kind !== 'event'));
 w('events', 'items', items.filter(i => i.kind === 'event'));
 w('team', 'members', team, { states: t.ARS || {} });
