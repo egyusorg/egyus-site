@@ -162,7 +162,7 @@ function egyIntroRun(forceK, forceAll) {
       '#egyIntro .art .bg{opacity:0;animation:egFade 1.4s .2s ease forwards}#egyIntro .art .bg2{opacity:0;animation:egFade 1s 2.5s ease forwards}' +
       '@keyframes egFade{to{opacity:1}}' +
       '#egyIntro .bar{position:absolute;left:50%;bottom:16px;width:min(54vw,220px);height:2px;margin-left:calc(min(54vw,220px)/-2);background:rgba(245,240,228,.16);border-radius:2px;overflow:hidden;z-index:2}' +
-      '#egyIntro .bar u{display:block;height:100%;width:0;background:#D4A437;box-shadow:0 0 8px #D4A437;animation:egBar 7.4s linear forwards}' +
+      '#egyIntro .bar u{display:block;height:100%;width:0;background:#D4A437;box-shadow:0 0 8px #D4A437;animation:egBar 5.4s linear forwards}' +
       '@keyframes egBar{to{width:100%}}' +
       '#egyIntro .sk{position:absolute;top:16px;right:16px;z-index:3;background:rgba(0,0,0,.4);border:1px solid rgba(212,164,55,.5);color:#F1D58A;font:500 12px Outfit,Cairo,sans-serif;letter-spacing:.08em;padding:8px 14px;border-radius:99px;cursor:pointer}' +
       '#egyIntro .sk:hover{background:rgba(212,164,55,.18)}' +
@@ -194,7 +194,7 @@ function egyIntroRun(forceK, forceAll) {
     }
     o.addEventListener('click', end);
     d.addEventListener('keydown', function (e) { if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') end(); });
-    setTimeout(end, reduce ? 1500 : 7600);
+    setTimeout(end, reduce ? 1500 : 5600);
     setTimeout(end, 10000);
   } catch (e) { try { var x = document.getElementById('egyIntro'); if (x) x.remove(); document.documentElement.style.overflow = ''; } catch (_) {} }
 }
