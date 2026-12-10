@@ -1,7 +1,15 @@
 {
- "generated": "2026-12-09T17:41:16.201Z",
- "count": 43,
+ "generated": "2026-12-10T04:05:35.358Z",
+ "count": 47,
  "albums": [
+  {
+   "id": "yacoub",
+   "en": "Honoring Professor Sir Magdi Yacoub",
+   "ar": "تكريم البروفيسور السير مجدي يعقوب",
+   "date": "October 2024",
+   "dateAr": "",
+   "news": ""
+  },
   {
    "id": "receptions",
    "en": "Community Reception",
@@ -52,6 +60,42 @@
   }
  ],
  "photos": [
+  {
+   "image": "https://egyus.org/assets/yacoub-certificate.jpg",
+   "album": "yacoub",
+   "caption": {
+    "en": "Certificate of Gratitude & Appreciation presented to Professor Sir Magdi Yacoub",
+    "ar": "شهادة شكر وتقدير مقدمة إلى البروفيسور السير مجدي يعقوب"
+   },
+   "slideshow": true
+  },
+  {
+   "image": "https://egyus.org/assets/yacoub-table-group.jpg",
+   "album": "yacoub",
+   "caption": {
+    "en": "Community leaders with Professor Sir Magdi Yacoub",
+    "ar": "قيادات الجالية مع البروفيسور السير مجدي يعقوب"
+   },
+   "slideshow": true
+  },
+  {
+   "image": "https://egyus.org/assets/yacoub-delegation-table.jpg",
+   "album": "yacoub",
+   "caption": {
+    "en": "The Egyptians United delegation at the Global Heart Foundation event",
+    "ar": "وفد الاتحاد العام للمصريين في فعالية مؤسسة القلب العالمي"
+   },
+   "slideshow": true
+  },
+  {
+   "image": "https://egyus.org/assets/yacoub-collage.jpg",
+   "album": "yacoub",
+   "caption": {
+    "en": "Honoring Professor Sir Magdi Yacoub",
+    "ar": "تكريم البروفيسور السير مجدي يعقوب"
+   },
+   "slideshow": true
+  },
   {
    "image": "https://egyus.org/assets/reception-garden-group.jpg",
    "album": "receptions",
