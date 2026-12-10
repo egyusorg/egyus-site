@@ -103,6 +103,7 @@ html[dir="rtl"] #bar{transform-origin:100% 50%}
       <a href="gallery" data-ar="صور">Gallery</a>
       <a href="contact" data-ar="تواصل معنا">Contact</a>
     </nav>
+    <a class="adm" href="admin.html" aria-label="Administration" title="Administration" style="display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:999px;border:1px solid var(--line);color:#fff;opacity:.7;flex:0 0 auto"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10.5" width="16" height="10" rx="2.5"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg></a>
     <button class="lang" id="lang" type="button" aria-label="Switch language">العربية</button>
     <a class="btn btn-gold" href="#apply" data-ar="انضم إلينا">Become a Member</a>
     <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="nav" data-ar="القائمة">Menu</button>
@@ -147,7 +148,7 @@ html[dir="rtl"] #bar{transform-origin:100% 50%}
 </div></section>
 <div class="sep" aria-hidden="true"><svg viewBox="0 0 240 60" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="120" cy="30" r="11" fill="currentColor" stroke="none"/><path d="M106 27C82 12 46 8 8 14M106 32C80 24 50 22 20 26M106 37C84 36 62 38 40 42"/><path d="M134 27C158 12 194 8 232 14M134 32C160 24 190 22 220 26M134 37C156 36 178 38 200 42"/></svg></div>
 <style>
-.apply{padding:calc(var(--gap)*.2) 0 calc(var(--gap)*.35);scroll-margin-top:90px}
+.apply{padding:calc(var(--gap)*.2) 0 var(--gap);scroll-margin-top:90px}
 .apply .head{text-align:center;margin-bottom:34px}.apply .head .eyebrow{margin-inline:auto}.apply .head p{color:var(--muted);max-width:38em;margin:12px auto 0}
 .acard{position:relative;width:min(900px,100%);margin-inline:auto;background:linear-gradient(180deg,#17140d,#0f0d09);border:1px solid rgba(212,164,55,.4);border-radius:22px;padding:clamp(20px,4vw,44px);box-shadow:0 30px 80px rgba(0,0,0,.55);overflow:hidden}
 .acard::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,transparent,var(--gold),var(--gold-2),var(--gold),transparent);background-size:200% 100%;animation:ash 6s linear infinite}@keyframes ash{to{background-position:-200% 0}}
@@ -233,6 +234,7 @@ html[dir="rtl"] .fld select{background-position:left 16px center}
     var code=(d['State']||'').split('|')[0],parts=[d['Address'],[d['City'],code,d['ZIP']].filter(Boolean).join(', ')].filter(Boolean);
     if(parts.length)fd.set('entry.1607113069',parts.join(' \u2014 '));fd.append('entry.2109138769','Yes');
     return fetch(GFORM_URL,{method:'POST',mode:'no-cors',body:fd}).catch(function(){})}catch(e){return Promise.resolve()}}
+  function toPanel(d){try{return fetch('admin-api/intake.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({},d,{source:'egyus.org'}))}).catch(function(){})}catch(e){return Promise.resolve()}}
   form.addEventListener('input',function(e){if(e.target.classList)e.target.classList.remove('bad')});
   form.addEventListener('submit',function(e){e.preventDefault();err.style.display='none';
     var miss=[],first=null;[].slice.call(form.querySelectorAll('[required]')).forEach(function(el){
@@ -245,7 +247,7 @@ html[dir="rtl"] .fld select{background-position:left 16px center}
     var fn=(d['Full Name']||'').trim().split(/\s+/)[0]||'there';
     var payload=Object.assign({},d,{_subject:'New Egyptians United in USA Membership Application',_template:'table',_captcha:'false',_autoresponse:WELCOME.replace(/\{firstName\}/g,fn),_replyto:'hello@egyus.org',source:'egyus.org'});
     var lab=btn.querySelector('span'),orig=lab.textContent;btn.disabled=true;lab.textContent=T('Sending…','جارٍ الإرسال…');
-    Promise.all([fetch('submit.php',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload)}).then(function(r){if(!r.ok)throw new Error(r.status)}),toSheet(d)])
+    Promise.all([fetch('submit.php',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload)}).then(function(r){if(!r.ok)throw new Error(r.status)}),toSheet(d),toPanel(d)])
     .then(function(){document.getElementById('aemail').textContent=d.email;form.reset();card.classList.add('done');document.getElementById('apply').scrollIntoView({behavior:'smooth',block:'start'})})
     .catch(function(){err.textContent=T('Could not submit. Please check your connection and try again.','تعذر الإرسال. تحقق من الاتصال وحاول مرة أخرى.');err.style.display='block'})
     .then(function(){btn.disabled=false;lab.textContent=orig});
@@ -253,12 +255,12 @@ html[dir="rtl"] .fld select{background-position:left 16px center}
 })();
 </script>
 <style>
-.flags{position:relative;height:120px;margin:0;background:var(--night);overflow:hidden}.flags::before,.flags::after{content:"";position:absolute;top:0;bottom:0;width:12%;z-index:1;pointer-events:none}.flags::before{left:0;background:linear-gradient(90deg,var(--night),transparent)}.flags::after{right:0;background:linear-gradient(270deg,var(--night),transparent)}#ribbons{position:absolute;inset:0;width:100%;height:100%}@media (max-width:700px){.flags{height:130px}}
-.join{position:relative;overflow:hidden;text-align:center;padding:calc(var(--gap)*.55) 0 max(24vw,230px);background:#030303}
-.pyr{position:absolute;inset:auto 0 0 0;height:max(24vw,230px);z-index:0;background:url(assets/pyramids-night.jpg) 50% 100%/cover no-repeat;filter:brightness(.62) saturate(.9);transform-origin:50% 100%;animation:pyz 28s ease-in-out infinite alternate;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 28%);mask-image:linear-gradient(180deg,transparent 0,#000 28%)}@keyframes pyz{to{transform:scale(1.05)}}
+.flags{position:relative;height:190px;margin:calc(var(--gap)*.4) 0;background:var(--night);overflow:hidden}.flags::before,.flags::after{content:"";position:absolute;top:0;bottom:0;width:12%;z-index:1;pointer-events:none}.flags::before{left:0;background:linear-gradient(90deg,var(--night),transparent)}.flags::after{right:0;background:linear-gradient(270deg,var(--night),transparent)}#ribbons{position:absolute;inset:0;width:100%;height:100%}@media (max-width:700px){.flags{height:130px}}
+.join{position:relative;overflow:hidden;text-align:center;padding:var(--gap) 0 max(39vw,360px);background:#030303}
+.pyr{position:absolute;inset:auto 0 0 0;height:max(37.5vw,340px);z-index:0;background:url(assets/pyramids-night.jpg) 50% 100%/cover no-repeat;filter:brightness(.62) saturate(.9);transform-origin:50% 100%;animation:pyz 28s ease-in-out infinite alternate;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 28%);mask-image:linear-gradient(180deg,transparent 0,#000 28%)}@keyframes pyz{to{transform:scale(1.05)}}
 .join::after{content:"";position:absolute;inset:auto 0 0 0;height:90px;z-index:1;pointer-events:none;background:linear-gradient(180deg,transparent,#060606)}
 @media (prefers-reduced-motion:reduce){.pyr{animation:none}}
-@media (max-width:700px){.join{padding-bottom:52vw}.pyr{height:50vw;background-size:auto 100%;background-position:58% 100%;animation:none}}
+@media (max-width:700px){.join{padding-bottom:80vw}.pyr{height:78vw;background-size:auto 100%;background-position:58% 100%;animation:none}}
 .join .wrap{position:relative;z-index:2}
 .join h2{font-size:clamp(24px,3.2vw,42px);max-width:16em;margin:16px auto 0}
 .join p{color:#DDD5C3;margin:16px auto 24px;max-width:36em;font-size:16.5px}
