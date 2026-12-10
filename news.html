@@ -414,7 +414,8 @@ html[lang="ar"] .cat{letter-spacing:0;font-size:12px}
   function img(n){return n.img?'<img src="'+esc(n.img)+'" alt="" loading="lazy">':''}
   function dd(n){if(!n.d)return n.where?esc(n.where):'';var p=n.d.split('-');return '<span class="d">'+p[1]+'/'+p[2]+'/'+p[0]+'</span>'+(n.where?' · '+esc(n.where):'')}
   function cat(n){return '<div class="cat '+n.k+'">'+NL[n.k][ar()?1:0]+'</div>'}
-  var cur=0,timer=null,SL=[],rot=0;
+  var cur=0,timer=null,SL=[],rot=Math.floor(Math.random()*10);
+  function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
   function go(i){if(!SL.length)return;cur=(i+SL.length)%SL.length;
     [].forEach.call(document.querySelectorAll('#hsT .hs-s'),function(e,k){e.classList.toggle('on',k===cur);e.setAttribute('aria-hidden',k!==cur)});
     [].forEach.call(document.querySelectorAll('#hsD button'),function(e,k){e.classList.toggle('on',k===cur)})}
@@ -429,7 +430,7 @@ html[lang="ar"] .cat{letter-spacing:0;font-size:12px}
   function draw(){
     document.getElementById('today').textContent=new Date().toLocaleDateString(ar()?'ar-EG':'en-US',{weekday:'long',year:'numeric',month:'long',day:'numeric'}).replace(/,/g,ar()?'،':'');
     document.getElementById('tabs').innerHTML=TABS.filter(function(t){return t[0]!=='photos'}).map(function(t){return '<button type="button" data-k="'+t[0]+'" class="'+(t[0]===flt?'on':'')+'">'+t[ar()?2:1]+'</button>'}).join('');
-    SL=NEWS.filter(function(n){return n.img&&(flt==='all'||n.k===flt)}).slice(0,10);
+    SL=shuffle(NEWS.filter(function(n){return n.img&&(flt==='all'||n.k===flt)}).slice(0,10));
     document.getElementById('hs').hidden=!SL.length;
     document.getElementById('hsT').innerHTML=SL.map(function(n,k){return '<a class="hs-s'+(k===0?' on':'')+'" href="'+href(n)+'"><img src="'+esc(n.img)+'" alt=""'+(k?' loading="lazy"':'')+'><div class="tx">'+cat(n)+'<h2>'+tit(n)+'</h2><p>'+first(n)+'</p><div class="dt2">'+dd(n)+'</div></div></a>'}).join('');
     document.getElementById('hsD').innerHTML=SL.length>1?SL.map(function(n,k){return '<button type="button" aria-label="'+(k+1)+'" class="'+(k===0?'on':'')+'" data-i="'+k+'"></button>'}).join(''):'';
@@ -446,8 +447,8 @@ html[lang="ar"] .cat{letter-spacing:0;font-size:12px}
   hsEl.addEventListener('touchend',function(e){if(tx0===null)return;var dx=e.changedTouches[0].clientX-tx0;if(Math.abs(dx)>40){go(cur+((dx<0)!==ar()?1:-1));play()}tx0=null},{passive:true});
   document.getElementById('tabs').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var k=b.getAttribute('data-k');
     
-    flt=k;shown=PAGE;rot=0;draw();});
-  setInterval(function(){var l=document.getElementById('list');l.style.opacity=0;setTimeout(function(){rot++;drawList();l.style.opacity=1},400)},60000);
+    flt=k;shown=PAGE;rot=Math.floor(Math.random()*10);draw();});
+  setInterval(function(){var l=document.getElementById('list');l.style.opacity=0;setTimeout(function(){rot++;drawList();l.style.opacity=1},400)},30000);
   document.getElementById('more').addEventListener('click',function(){shown+=PAGE;drawList()});
   try{ if(localStorage.getItem('egy-lang')==='ar') setLang('ar'); else draw(); }catch(e){draw()}
   var bar=document.getElementById('bar'),hdr=document.querySelector('header.top'),tick=false;
