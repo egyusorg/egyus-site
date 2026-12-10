@@ -103,6 +103,7 @@ html[dir="rtl"] #bar{transform-origin:100% 50%}
       <a href="gallery" data-ar="صور">Gallery</a>
       <a href="contact" data-ar="تواصل معنا">Contact</a>
     </nav>
+    <a class="adm" href="admin.html" aria-label="Administration" title="Administration" style="display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:999px;border:1px solid var(--line);color:#fff;opacity:.7;flex:0 0 auto"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10.5" width="16" height="10" rx="2.5"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg></a>
     <button class="lang" id="lang" type="button" aria-label="Switch language">العربية</button>
     <a class="btn btn-gold" href="#apply" data-ar="انضم إلينا">Become a Member</a>
     <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="nav" data-ar="القائمة">Menu</button>
@@ -233,6 +234,7 @@ html[dir="rtl"] .fld select{background-position:left 16px center}
     var code=(d['State']||'').split('|')[0],parts=[d['Address'],[d['City'],code,d['ZIP']].filter(Boolean).join(', ')].filter(Boolean);
     if(parts.length)fd.set('entry.1607113069',parts.join(' \u2014 '));fd.append('entry.2109138769','Yes');
     return fetch(GFORM_URL,{method:'POST',mode:'no-cors',body:fd}).catch(function(){})}catch(e){return Promise.resolve()}}
+  function toPanel(d){try{return fetch('admin-api/intake.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({},d,{source:'egyus.org'}))}).catch(function(){})}catch(e){return Promise.resolve()}}
   form.addEventListener('input',function(e){if(e.target.classList)e.target.classList.remove('bad')});
   form.addEventListener('submit',function(e){e.preventDefault();err.style.display='none';
     var miss=[],first=null;[].slice.call(form.querySelectorAll('[required]')).forEach(function(el){
@@ -245,7 +247,7 @@ html[dir="rtl"] .fld select{background-position:left 16px center}
     var fn=(d['Full Name']||'').trim().split(/\s+/)[0]||'there';
     var payload=Object.assign({},d,{_subject:'New Egyptians United in USA Membership Application',_template:'table',_captcha:'false',_autoresponse:WELCOME.replace(/\{firstName\}/g,fn),_replyto:'hello@egyus.org',source:'egyus.org'});
     var lab=btn.querySelector('span'),orig=lab.textContent;btn.disabled=true;lab.textContent=T('Sending…','جارٍ الإرسال…');
-    Promise.all([fetch('submit.php',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload)}).then(function(r){if(!r.ok)throw new Error(r.status)}),toSheet(d)])
+    Promise.all([fetch('submit.php',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload)}).then(function(r){if(!r.ok)throw new Error(r.status)}),toSheet(d),toPanel(d)])
     .then(function(){document.getElementById('aemail').textContent=d.email;form.reset();card.classList.add('done');document.getElementById('apply').scrollIntoView({behavior:'smooth',block:'start'})})
     .catch(function(){err.textContent=T('Could not submit. Please check your connection and try again.','تعذر الإرسال. تحقق من الاتصال وحاول مرة أخرى.');err.style.display='block'})
     .then(function(){btn.disabled=false;lab.textContent=orig});
