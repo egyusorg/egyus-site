@@ -3,6 +3,10 @@
    - category = album id: receptions | forums | iftar | gala | community | visits   (albums are listed at the bottom of this file)
    - captions are optional ('' is fine); the last value true puts the photo in the top slideshow (optional). */
 window.EGY_GALLERY=[
+  ['yacoub-certificate.jpg','yacoub','Certificate of Gratitude & Appreciation presented to Professor Sir Magdi Yacoub','شهادة شكر وتقدير مقدمة إلى البروفيسور السير مجدي يعقوب',true],
+  ['yacoub-table-group.jpg','yacoub','Community leaders with Professor Sir Magdi Yacoub','قيادات الجالية مع البروفيسور السير مجدي يعقوب',true],
+  ['yacoub-delegation-table.jpg','yacoub','The Egyptians United delegation at the Global Heart Foundation event','وفد الاتحاد العام للمصريين في فعالية مؤسسة القلب العالمي',true],
+  ['yacoub-collage.jpg','yacoub','Honoring Professor Sir Magdi Yacoub','تكريم البروفيسور السير مجدي يعقوب',true],
   ['reception-garden-group.jpg','receptions','Community reception: group photo at sunset','حفل استقبال للجالية: صورة جماعية عند الغروب',true],
   ['reception-hall.jpg','receptions','Community reception','حفل استقبال للجالية',true],
   ['reception-patio.jpg','receptions','Community members at the reception','أبناء الجالية خلال حفل الاستقبال'],
@@ -51,6 +55,7 @@ window.EGY_GALLERY=[
 /* Albums, newest first. The order here is the order on the page. To add an event: add one line at the TOP,
    then give its photos the same id in the list above.  date / news are optional ('' is fine). */
 window.EGY_ALBUMS=[
+  {id:'yacoub',en:'Honoring Professor Sir Magdi Yacoub',ar:'تكريم البروفيسور السير مجدي يعقوب',date:'October 2024',dateAr:'',news:''},
   {id:'receptions',en:'Community Reception',ar:'حفل استقبال للجالية',date:'',dateAr:'',news:''},
   {id:'forums',en:'Government–Citizen Dialogue Forum',ar:'منتدى الحوار بين الحكومة والمواطنين',date:'',dateAr:'',news:'n/dialogue-forum.html'},
   {id:'iftar',en:'Annual Community Iftar',ar:'الإفطار الجماعي السنوي',date:'',dateAr:'',news:''},
