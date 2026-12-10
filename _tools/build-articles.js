@@ -14,7 +14,9 @@ const cut=(a,b)=>{const i=shell.indexOf(a),j=shell.indexOf(b,i);if(i<0||j<0)thro
 const baseStyle=cut('<style>','</style>');
 const fonts=shell.split('\n').filter(l=>/fonts\.g/.test(l)).join('\n');
 const headerBlock=shell.slice(shell.indexOf('<style>\n#bar'),shell.indexOf('</header>')+9).replace(' aria-current="page"','');
-const footStart=shell.indexOf('<style>\n.foot');const footerBlock=shell.slice(footStart,shell.indexOf('</footer>')+9);
+const footStart=shell.indexOf('<style>\n.foot');let footerBlock=shell.slice(footStart,shell.indexOf('</footer>')+9);
+// keep extra footer styles (for example the app store badges) that news.html keeps in their own <style> blocks
+{const re=/<style>\/\* app badges \*\/[\s\S]*?<\/style>/g;const extra=(shell.match(re)||[]).filter(function(x){return footerBlock.indexOf(x)<0}).join('\n');if(extra)footerBlock=extra+'\n'+footerBlock;}
 if(shell.indexOf('<style>\n#bar')<0||footStart<0)throw new Error('news.html header or footer block not found');
 const up=h=>h.replace(/(href|src)="(?!https?:|mailto:|tel:|#|\.\.\/)([^"]+)"/g,'$1="../$2"');
 const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
