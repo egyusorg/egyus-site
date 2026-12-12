@@ -50,129 +50,10 @@ html.embed .top,html.embed .tfoot,html.embed .noembed{display:none}html.embed,ht
 .res .big{font:700 34px var(--display)}.res .name{font:600 26px var(--display)}.res .det{font-size:17px;opacity:.95}
 .res .btn{margin-top:18px;background:rgba(255,255,255,.2);color:#fff;font-size:17px;padding:16px 30px}
 .count{font:700 20px var(--display);font-variant-numeric:tabular-nums}
-/* ===== the website menu and footer, repeated here so every page looks the same ===== */
-.sc-top{--gold:#D4A437;--gold-2:#F1D58A;--sline:rgba(255,255,255,.14);position:sticky;top:0;z-index:70;
- background:rgba(6,6,6,.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
- border-bottom:1px solid var(--sline);color:#F5F0E4;font-family:"Figtree","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
-.sc-wrap{width:min(1180px,100% - 40px);margin-inline:auto;display:flex;align-items:center;gap:18px;min-height:66px}
-.sc-brand{display:flex;align-items:center;gap:12px;text-decoration:none;margin-inline-end:auto;color:inherit}
-.sc-brand i{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#fff;flex:none;overflow:hidden}
-.sc-brand img{width:35px;height:30px;object-fit:cover;object-position:top}
-.sc-brand b{display:block;font:800 16px/1.1 "Outfit",sans-serif;letter-spacing:-.01em;color:#F5F0E4}
-.sc-brand span{display:block;font:500 12px/1.6 "IBM Plex Sans Arabic",sans-serif;color:var(--gold-2)}
-.sc-nav{display:flex;align-items:center;gap:20px}
-.sc-nav a{color:#F5F0E4;text-decoration:none;font-weight:500;font-size:14.5px;position:relative;padding:6px 0;white-space:nowrap}
-.sc-nav a::after{content:"";position:absolute;inset-inline:0;bottom:0;height:2px;background:var(--gold);transform:scaleX(0);transition:transform .3s}
-.sc-nav a:hover::after{transform:scaleX(1)}
-.sc-lang{background:rgba(255,255,255,.08);border:1px solid var(--sline);color:#fff;padding:10px 16px;border-radius:999px;
- font:600 14px/1 "IBM Plex Sans Arabic","Figtree",sans-serif;cursor:pointer}
-.sc-lang:hover{border-color:var(--gold)}
-.sc-btn{background:var(--gold);color:#16130A;text-decoration:none;padding:10px 18px;border-radius:8px;font:600 14px/1 "Figtree","Segoe UI",sans-serif;
- white-space:nowrap;box-shadow:0 10px 30px -10px rgba(217,164,65,.7)}
-.sc-menu{display:none;background:rgba(255,255,255,.08);border:1px solid var(--sline);border-radius:999px;padding:10px 16px;font:600 14px/1 "Figtree","Segoe UI",sans-serif;color:#fff;cursor:pointer}
-@media (max-width:1020px){
- .sc-menu{display:block}.sc-btn{display:none}.sc-brand span{display:none}.sc-brand b{font-size:15.5px}
- .sc-brand i{width:42px;height:42px}.sc-brand img{width:34px;height:29px}
- .sc-nav{display:none;position:absolute;inset-inline:0;top:100%;background:rgba(6,6,6,.98);border-bottom:1px solid var(--sline);
-  flex-direction:column;align-items:flex-start;gap:2px;padding:14px 20px 22px}
- .sc-nav.open{display:flex}.sc-nav a{padding:11px 0;width:100%}
-}
-.sc-sep{display:flex;align-items:center;justify-content:center;gap:18px;color:#D4A437;padding:8px 0 0;background:#0b0d11}
-.sc-sep::before,.sc-sep::after{content:"";height:1px;width:min(26vw,300px);background:linear-gradient(90deg,transparent,#D4A437)}
-.sc-sep::after{transform:scaleX(-1)}.sc-sep svg{width:150px;height:38px}
-.sc-foot{background:#060606;color:#B5AC98;padding:72px 0 24px;font:400 14.5px/1.6 "Figtree","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;border-top:1px solid rgba(255,255,255,.14)}
-.sc-foot .sc-fwrap{width:min(1120px,100% - 40px);margin-inline:auto;display:grid;gap:36px;
- grid-template-columns:minmax(0,1.1fr) minmax(0,.6fr) minmax(0,1fr) minmax(0,.6fr)}
-.sc-foot .mark{background:#fff;display:inline-block;padding:12px 16px;border-radius:16px}.sc-foot .mark img{width:92px;display:block}
-.sc-foot h4{margin:0 0 14px;color:#fff;font:600 13px/1 "Figtree","Segoe UI",sans-serif;letter-spacing:.16em;text-transform:uppercase}
-.sc-foot[dir="rtl"] h4{letter-spacing:0;font-size:15px}
-.sc-foot ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
-.sc-foot a{color:inherit;text-decoration:none;transition:color .3s}.sc-foot a:hover{color:#F1D58A}
-.sc-foot .names{margin-top:16px;color:#fff;font:800 18px/1.3 "Outfit",sans-serif}
-.sc-foot .names span{display:block;font:500 14px/1.7 "IBM Plex Sans Arabic",sans-serif;color:#F1D58A}
-.sc-foot .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.14);padding-top:22px;font-size:14px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
-.sc-foot .apps-li{margin-top:26px}
-.sc-foot .apps-badges{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
-.sc-foot .ab{display:inline-flex;align-items:center;gap:7px;padding:5px 11px 5px 8px;border-radius:9px;border:1px solid rgba(212,164,55,.55);background:#0b0a08;color:#fff;line-height:1.1;direction:ltr}
-.sc-foot .ab svg{width:17px;height:17px;flex:none}
-.sc-foot .ab small{display:block;font:500 8.5px/1.2 "Figtree",sans-serif;color:#F1D58A;letter-spacing:.03em}
-.sc-foot .ab b{display:block;font:700 12px/1.2 "Outfit",sans-serif;color:#fff}
-.sc-foot a.ab:hover{border-color:#D4A437;background:#16130A;color:#fff}
-@media (max-width:900px){.sc-foot .sc-fwrap{grid-template-columns:1fr 1fr}}
-@media (max-width:560px){.sc-foot .sc-fwrap{grid-template-columns:1fr}}
-
-/* the panel sits under the menu */
-.shell{min-height:calc(100vh - 67px)}
-.side{top:67px;height:calc(100vh - 67px)}
-.burger{top:79px}
-@media (max-width:900px){.side{top:67px;height:calc(100vh - 67px)}.burger{top:79px}}
-
-/* ===== sign-in ===== */
-body.auth{background:radial-gradient(900px 480px at 50% 0,rgba(212,164,55,.15),transparent 62%),
- radial-gradient(700px 420px at 100% 100%,rgba(212,164,55,.06),transparent 60%),#0b0d11}
-.authwrap{min-height:calc(100vh - 67px);display:flex;align-items:center;justify-content:center;padding:44px 16px}
-.authwrap .login{width:100%;max-width:430px;margin:0;padding:38px 34px 30px;text-align:center;
- background:linear-gradient(180deg,#171b22,#12151b);border:1px solid rgba(217,164,65,.24);border-radius:22px;
- box-shadow:0 30px 80px -30px rgba(0,0,0,.85)}
-.authwrap .login .alogo{width:84px;height:auto;margin:0 auto 14px;filter:drop-shadow(0 6px 18px rgba(217,164,55,.28))}
-.authwrap .login .atag{font:600 11px/1 inherit;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
-.authwrap .login h1{font:800 27px/1.15 "Outfit","Segoe UI",sans-serif;margin:0 0 6px}
-.authwrap .login .asub,.authwrap .login>p{color:var(--mute);font-size:14px;margin:0 0 22px}
-.authwrap .login .fld{text-align:start;margin-bottom:14px}
-.authwrap .login .fld label{font-size:12.5px}
-.authwrap .login .fld input{background:#0d1015;border-color:rgba(255,255,255,.12);padding:13px 14px}
-.authwrap .login .fld input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(217,164,55,.18)}
-.inp{position:relative;display:flex;align-items:center}
-.inp svg{position:absolute;inset-inline-start:13px;width:18px;height:18px;stroke:#7d8591;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
-.authwrap .login .inp input{padding-inline-start:42px}
-.authwrap .login .inp.pw input{padding-inline-end:72px}
-.eye{position:absolute;inset-inline-end:8px;border:0;background:transparent;color:var(--gold2);font:600 12.5px/1 inherit;padding:8px;cursor:pointer}
-.caps{color:#E0A33A;font-size:12.5px;margin-top:6px}
-.authwrap .login .ahelp{color:var(--mute);font-size:12.8px;margin:18px 0 0}
-.authwrap .login .err{text-align:start;animation:scshake .35s}
-@keyframes scshake{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
-@media (max-width:480px){.authwrap .login{padding:30px 20px 24px}}
-
-/* ===== Users screen ===== */
-.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;margin:0 0 16px;background:#0f1216;flex-wrap:wrap}
-.seg button{border:0;background:transparent;color:var(--mute);padding:9px 16px;border-radius:999px;font:600 13.5px/1 inherit;cursor:pointer}
-.seg button.on{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#16130A}
-.uform{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px 14px;align-items:end}
-.uform .fld{margin:0}
-.fld select,.fld input[type=text],.fld input[type=email],.fld input[type=password]{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:#0b0a08;color:var(--text);font:15px/1 inherit}
-.lvbox{margin-top:16px}
-.lvopt{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;cursor:pointer}
-.lvopt input{margin-top:3px;accent-color:#D4A437}
-.lvopt b{display:block;font-size:14px}.lvopt small{color:var(--mute);font-size:12.5px}
-.lvopt.on{border-color:var(--gold);background:rgba(212,164,55,.07)}
-.svbox{margin-top:10px}
-.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px}
-.svi{display:flex;gap:9px;align-items:center;padding:9px 11px;border:1px solid var(--line);border-radius:10px;cursor:pointer;font-size:13.5px;margin:0}
-.svi input{width:16px;height:16px;accent-color:#D4A437;flex:none}
-.svi:hover{border-color:var(--gold)}
-.pre{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px;align-items:center}
-.pre .k{font-size:12px;color:var(--mute);margin-inline-end:4px}
-.pre button{border:1px solid var(--line);background:transparent;color:var(--gold2);border-radius:999px;padding:7px 13px;font:600 12.5px/1 inherit;cursor:pointer}
-.pre button:hover{border-color:var(--gold)}
-.chip{display:inline-block;margin:2px 4px 2px 0;padding:3px 9px;border-radius:999px;font-size:11.5px;border:1px solid var(--line);color:#c8ccd3}
-.cred{background:rgba(76,175,125,.1);border:1px solid rgba(76,175,125,.45);border-radius:14px;padding:14px 16px;margin-bottom:16px;font-size:14px;line-height:1.9}
-.cred code{background:#0b0a08;border:1px solid var(--line);border-radius:8px;padding:3px 9px;color:var(--gold2);font:600 14px/1 Consolas,monospace;user-select:all}
-.row2{display:flex;gap:9px;align-items:end}.row2 .fld{flex:1;margin:0}
-.chk{display:flex;gap:9px;align-items:center;font-size:13.5px;color:#c8ccd3;margin:10px 0 0}
-.chk input{accent-color:#D4A437;width:16px;height:16px}
-.uact{margin-top:16px;display:flex;gap:10px;flex-wrap:wrap}
-
-@keyframes scUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-@keyframes scShine{0%{background-position:0% 50%}100%{background-position:200% 50%}}
-@keyframes scLine{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-.sc-title{font:800 clamp(30px,5vw,44px)/1.1 "Outfit","Segoe UI",sans-serif;letter-spacing:-.01em;background:linear-gradient(90deg,#B8861F,#F1D58A,#D4A437,#F1D58A,#B8861F);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:scUp .7s ease both,scShine 6s linear infinite}
-.sc-title-line{display:block;width:64px;height:3px;border-radius:3px;background:linear-gradient(90deg,transparent,#D4A437,transparent);margin:12px auto 0;transform-origin:center;animation:scLine .9s .3s ease both}
-.authwrap .login h1.sc-title{font:800 clamp(34px,6vw,46px)/1.1 "Outfit","Segoe UI",sans-serif;margin:0 0 6px}
-@media (prefers-reduced-motion:reduce){.sc-title,.sc-title-line{animation:none}}.top .wrap{position:relative}.top .grow{text-align:center;padding:10px 0 8px;flex:1 1 100%}.top b.sc-title{display:block;font:800 clamp(32px,6vw,46px)/1.1 var(--display)}.top .sc-sub{display:block;margin-top:10px;font-size:13px;letter-spacing:.08em}.top #who,.top #out{position:absolute;inset-inline-end:16px;top:10px}.top #out{top:30px}.top .sc-title-line{display:block;width:64px;height:3px;margin:10px auto 0}.top .tnav{justify-content:center}@media(max-width:600px){.top #who,.top #out{position:static}}.top .tnav:not(:has(.adm:not([hidden]))){display:none}html.embed .sc-top,html.embed #scfoot{display:none}
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap"><div class="grow"><b class="sc-title">Ticket scanner</b><span class="sc-title-line"></span><span class="sc-sub">Egyptians United in USA</span></div><span class="small muted" id="who"></span><button class="link" id="out" hidden>Sign out</button><nav class="tnav" aria-label="Site"><a href="events-admin.html" class="adm" hidden>Events admin</a><a href="scan.html" class="adm" hidden>Scanner</a><a href="admin.html" class="adm" hidden>Members panel</a></nav></div></header>
+<header class="top"><div class="wrap"><a class="brandl" href="./" aria-label="Egyptians United in USA, home"><img src="assets/logo.png" alt=""><div><b>Ticket scanner</b><span>Egyptians United in USA</span></div></a><span class="small muted" id="who"></span><button class="link" id="out" hidden>Sign out</button><nav class="tnav" aria-label="Site"><a href="./">Home</a><a href="events">Events</a><a href="news">News</a><a href="contact">Contact</a><a href="events-admin.html" class="adm" hidden>Events admin</a><a href="scan.html" class="adm" hidden>Scanner</a><a href="admin.html" class="adm" hidden>Members panel</a></nav></div></header>
 <main><div class="wrap stack" id="view"><p class="muted">Loading…</p></div></main>
 <footer class="tfoot"><div class="wrap">© 2026 Egyptians United in USA · <a href="./">Home</a> · <a href="events">Events</a> · <a href="membership">Membership</a> · <a href="contact">Contact</a></div></footer>
 <script src="assets/ev/jsqr.js"></script>
@@ -194,14 +75,14 @@ function utc(s){return new Date(String(s).replace(' ','T')+'Z')}
 function localDT(s){var p=String(s).match(/(\d+)-(\d+)-(\d+)[ T](\d+):(\d+)/);return p?new Date(+p[1],p[2]-1,+p[3],+p[4],+p[5]):new Date(NaN)}
 var LOGIN_MSG={wrong_details:'That email or password is not right.',locked:'Too many tries. Wait 15 minutes and try again.',too_short:'Use at least 10 characters.',wrong_current:'The temporary password is not right.',same_as_before:'Choose a password different from the temporary one.'};
 function signIn(msg){document.getElementById('out').hidden=true;document.getElementById('who').textContent='';admLinks(false);
-  view.innerHTML='<form class="card stack" id="fIn" style="max-width:420px;margin:0 auto;width:100%"><h2>Sign in</h2><p class="small muted">'+esc(msg||'Use your Egyptians United in USA panel account.')+'</p><div class="field"><label for="inE">Username or email</label><input id="inE" type="text" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required></div><div class="field"><label for="inP">Password</label><input id="inP" type="password" autocomplete="current-password" required></div><div class="err" id="inErr"></div><button class="btn gold full" type="submit">Sign in</button><a href="./" class="small" style="text-align:center">← Back to the website</a></form>';
+  view.innerHTML='<form class="card stack" id="fIn" style="max-width:420px;margin:0 auto;width:100%"><h2>Sign in</h2><p class="small muted">'+esc(msg||'Use your Egyptians United in USA panel account.')+'</p><div class="field"><label for="inE">Email</label><input id="inE" type="email" autocomplete="username" inputmode="email" required></div><div class="field"><label for="inP">Password</label><input id="inP" type="password" autocomplete="current-password" required></div><div class="err" id="inErr"></div><button class="btn gold full" type="submit">Sign in</button><a href="./" class="small" style="text-align:center">← Back to the website</a></form>';
   document.getElementById('fIn').addEventListener('submit',function(e){e.preventDefault();var b=this.querySelector('button');b.disabled=true;var pw=document.getElementById('inP').value;
     fetch(ADM+'login.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:document.getElementById('inE').value.trim(),password:pw})}).then(function(r){return r.json()}).then(function(j){
       if(!j.ok){b.disabled=false;document.getElementById('inErr').textContent=LOGIN_MSG[j.error]||'Sign-in did not work. Please try again.';return}
       setTok(j.token,j.name||j.email);if(j.mustChange)newPass(pw);else start()}).catch(function(){b.disabled=false;document.getElementById('inErr').textContent='No connection. Please try again.'})})}
 function newPass(cur){view.innerHTML='<form class="card stack" id="fPw" style="max-width:420px;margin:0 auto;width:100%"><h2>Choose your password</h2><p class="small muted">Your temporary password works only once. Choose your own, at least 10 characters.</p><div class="field"><label for="pwN">New password</label><input id="pwN" type="password" autocomplete="new-password" minlength="10" required></div><div class="err" id="pwErr"></div><button class="btn gold full" type="submit">Save and continue</button></form>';
   document.getElementById('fPw').addEventListener('submit',function(e){e.preventDefault();call(ADM+'password.php',{current:cur,password:document.getElementById('pwN').value}).then(function(j){if(j.ok)start();else document.getElementById('pwErr').textContent=LOGIN_MSG[j.error]||'Could not save the password.'})})}
-document.getElementById('out').addEventListener('click',function(){var t=tok();fetch(ADM+'logout.php',{method:'POST',headers:{'Authorization':'Bearer '+t}}).catch(function(){});clearTok();location.href='/'});
+document.getElementById('out').addEventListener('click',function(){var t=tok();fetch(ADM+'logout.php',{method:'POST',headers:{'Authorization':'Bearer '+t}}).catch(function(){});clearTok();signIn()});
 function admLinks(on){[].forEach.call(document.querySelectorAll('.tnav .adm'),function(a){a.hidden=!on})}
 function signedIn(name,role){document.getElementById('who').textContent=name||'';document.getElementById('out').hidden=false;admLinks(role!=='scanner')}
 
@@ -255,22 +136,6 @@ document.addEventListener('visibilitychange',function(){if(document.hidden)stop(
 if(tok())start();else signIn('Sign in with your Scanner account.');
 })();
 </script>
-<script>(function(){var f=null;try{f=window.frameElement}catch(e){}if(!f)return;function fit(){f.style.height=Math.max(520,Math.ceil(document.body.getBoundingClientRect().height)+8)+'px'}if(window.ResizeObserver)new ResizeObserver(fit).observe(document.body);else setInterval(fit,700);fit()})();</script>
-<script>
-(function(){
-var SITE='https://www.egyus.org/',LANG='en',WITHFOOT=false;
-try{if(localStorage.getItem('egy-lang')==='ar')LANG='ar'}catch(e){}
-function tr(a,b){return LANG==='ar'?b:a}
-var FOOT_HTML="<div class=\"sc-sep\" aria-hidden=\"true\"><svg viewBox=\"0 0 240 60\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><circle cx=\"120\" cy=\"30\" r=\"11\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M106 27C82 12 46 8 8 14M106 32C80 24 50 22 20 26M106 37C84 36 62 38 40 42\"/><path d=\"M134 27C158 12 194 8 232 14M134 32C160 24 190 22 220 26M134 37C156 36 178 38 200 42\"/></svg></div> <footer class=\"sc-foot\"> <div class=\"sc-fwrap\"> <div><span class=\"mark\"><img src=\"/assets/logo.png\" alt=\"Egyptians United in USA logo\"></span> <div class=\"names\">Egyptians United in USA<span>الاتحاد العام للمصريين في امريكا</span></div></div> <div><h4 data-ar=\"الاتحاد\">Organization</h4><ul> <li><a href=\"https://www.egyus.org/about\" data-ar=\"من نحن\">About</a></li><li><a href=\"https://www.egyus.org/team\" data-ar=\"فريقنا\">Our Team</a></li><li><a href=\"https://www.egyus.org/services\" data-ar=\"خدمات\">Services</a></li><li><a href=\"https://www.egyus.org/news\" data-ar=\"الأخبار\">News</a></li><li><a href=\"https://www.egyus.org/events\" data-ar=\"الفعاليات\">Events</a></li><li><a href=\"https://www.egyus.org/gallery\" data-ar=\"صور\">Gallery</a></li><li><a href=\"https://www.egyus.org/contact\" data-ar=\"تواصل معنا\">Contact</a></li> <li><a href=\"https://www.egyus.org/membership\" data-ar=\"العضوية\">Membership</a></li><li><a href=\"https://donate.egyptiansunited.org/\" data-ar=\"تبرع\">Donate</a></li></ul></div> <div><h4 data-ar=\"تواصل معنا\">Contact</h4><ul> <li><a href=\"mailto:hello@egyus.org\" dir=\"ltr\">hello@egyus.org</a></li> <li><a href=\"tel:+18187868345\" dir=\"ltr\">+1 (818) 786-8345</a></li> <li dir=\"ltr\">14850 Burbank Blvd, Sherman Oaks, CA 91411</li><li class=\"apps-li\"><div class=\"apps-badges\" aria-label=\"Mobile app\"> <a class=\"ab\" href=\"https://apps.apple.com/app/egyus/id6844130040\" target=\"_blank\" rel=\"noopener\" title=\"Download on the App Store\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"#F1D58A\" d=\"M16.4 12.7c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.8-.8-3-.8c-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.300.8 1.100 1.700 2.400 2.900 2.300 1.200 0 1.600-.7 3-.7s1.800.7 3 .7c1.300 0 2.100-1.100 2.800-2.300.9-1.300 1.300-2.600 1.300-2.600s-2.500-1-2.500-3.800zM14.200 5.900c.6-.8 1.100-1.900.9-3-.9 0-2.100.6-2.700 1.400-.6.700-1.100 1.800-.9 2.900 1 .1 2.100-.5 2.700-1.300z\"/></svg><span><small data-ar=\"حمّله من\">Download on the</small><b>App Store</b></span></a> <a class=\"ab\" href=\"https://play.google.com/store/apps/details?id=org.egyus.app\" target=\"_blank\" rel=\"noopener\" title=\"Get it on Google Play\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"#D4A437\" d=\"M4 2.700v18.600c0 .4.400.600.700.400L20.600 12 4.700 2.300c-.3-.2-.7 0-.7.400z\"/><path fill=\"#F1D58A\" d=\"M4 2.700l10.500 9.300L4 21.300z\" opacity=\".55\"/></svg><span><small data-ar=\"احصل عليه من\">Get it on</small><b>Google Play</b></span></a> </div></li></ul></div> <div><h4 data-ar=\"تابعنا\">Follow us</h4><ul> <li><a href=\"https://www.facebook.com/egyunitedorg1\" target=\"_blank\" rel=\"noopener\">Facebook</a></li> <li><a href=\"https://www.instagram.com/egyunitedorg1\" target=\"_blank\" rel=\"noopener\">Instagram</a></li> <li><a href=\"https://x.com/egyunitedorg1\" target=\"_blank\" rel=\"noopener\">X</a></li> <li><a href=\"https://www.linkedin.com/company/egyunitedorg1/\" target=\"_blank\" rel=\"noopener\">LinkedIn</a></li></ul></div> <div class=\"legal\"><span data-ar=\"© ٢٠٢٦ الاتحاد العام للمصريين في امريكا. جميع الحقوق محفوظة.\">© 2026 Egyptians United in USA. All rights reserved.</span><span data-ar=\"منظمة غير ربحية 501(c)(3)\">A 501(c)(3) nonprofit organization</span></div> </div> </footer>";
-function top(){var L=[['Home','الرئيسية',''],['About','من نحن','about'],['Services','خدمات','services'],['Our Team','فريقنا','team'],['News','الأخبار','news'],['Events','الفعاليات','events'],['Gallery','صور','gallery'],['Contact','تواصل معنا','contact']];
-return '<header class="sc-top" id="sctop" dir="'+(LANG==='ar'?'rtl':'ltr')+'"><div class="sc-wrap"><a class="sc-brand" href="'+SITE+'" aria-label="Egyptians United in USA, home"><i><img src="/assets/logo.png" alt=""></i><div><b>Egyptians United in USA</b><span>الاتحاد العام للمصريين في امريكا</span></div></a><nav class="sc-nav" id="scnav" aria-label="Primary">'+L.map(function(l){return '<a href="'+SITE+l[2]+'">'+tr(l[0],l[1])+'</a>'}).join('')+'</nav><button class="sc-lang" id="sclang" type="button" aria-label="Switch language">'+(LANG==='ar'?'English':'العربية')+'</button><a class="sc-btn" href="'+SITE+'membership">'+tr('Become a Member','انضم إلينا')+'</a><button class="sc-menu" id="scmenu" type="button" aria-expanded="false">'+tr('Menu','القائمة')+'</button></div></header>'}
-function foot(){return '<div id="scfoot" dir="'+(LANG==='ar'?'rtl':'ltr')+'">'+FOOT_HTML+'</div>'}
-function wire(){var f=document.getElementById('scfoot');if(f&&LANG==='ar')[].forEach.call(f.querySelectorAll('[data-ar]'),function(n){n.textContent=n.getAttribute('data-ar')});
-var lb=document.getElementById('sclang');if(lb)lb.onclick=function(){LANG=LANG==='ar'?'en':'ar';try{localStorage.setItem('egy-lang',LANG)}catch(e){}var t=document.getElementById('sctop');t.outerHTML=top();var g=document.getElementById('scfoot');if(g)g.outerHTML=foot();wire()};
-var mb=document.getElementById('scmenu'),nv=document.getElementById('scnav');if(mb&&nv){mb.onclick=function(){var o=nv.classList.toggle('open');mb.setAttribute('aria-expanded',o)};nv.onclick=function(e){if(e.target.tagName==='A'){nv.classList.remove('open');mb.setAttribute('aria-expanded',false)}}}}
-document.body.insertAdjacentHTML('afterbegin',top());
-if(WITHFOOT)document.body.insertAdjacentHTML('beforeend',foot());
-wire();})();
-</script>
+<script>(function(){var f=null;try{f=window.frameElement}catch(e){}if(!f)return;function fit(){f.style.height=Math.max(240,Math.ceil(document.body.getBoundingClientRect().height)+8)+'px'}if(window.ResizeObserver)new ResizeObserver(fit).observe(document.body);else setInterval(fit,700);fit()})();</script>
 </body>
 </html>
