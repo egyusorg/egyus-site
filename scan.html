@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="favicon.ico?v=2" sizes="any">
+<title>Ticket scanner | Egyptians United in USA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600&family=Outfit:wght@500;600;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0a07;--panel:#16130a;--panel2:#1b1810;--line:#2c2718;--gold:#D4A437;--gold2:#F1D58A;--text:#F5F0E4;--muted:#B5AC98;--ok:#49b874;--bad:#e2664d;--okbg:#1c6e3f;--badbg:#9c2a1b;
+ --display:"Outfit","Alexandria",system-ui,sans-serif;--body:"Figtree","Alexandria",system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--text);font:400 15px/1.5 var(--body)}
+h1,h2,h3{font-family:var(--display);font-weight:600;margin:0;line-height:1.25}h1{font-size:22px}h2{font-size:18px}h3{font-size:15px}
+p{margin:0}a{color:var(--gold2)}button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px}
+.top{border-bottom:1px solid var(--line);background:#060606;padding-top:env(safe-area-inset-top)}
+.top .wrap{display:flex;align-items:center;gap:12px;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
+.top img{width:36px;height:36px;border-radius:50%;background:#fff}
+.top b{font:600 15px var(--display);display:block}.top span{font-size:12px;color:var(--muted)}
+.grow{flex:1;min-width:0}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.stack{display:flex;flex-direction:column;gap:14px}main{padding:18px 0 calc(48px + env(safe-area-inset-bottom))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border-radius:8px;border:1px solid transparent;font:600 14.5px var(--body);cursor:pointer;text-decoration:none}
+.gold{background:var(--gold);color:#16130a}.ghost{border-color:var(--line);background:var(--panel2);color:var(--text)}
+.btn.sm{padding:7px 12px;font-size:13px}.btn.full{width:100%}.btn[disabled]{opacity:.5;cursor:wait}
+.link{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;font-size:13px;padding:4px}
+.muted{color:var(--muted)}.small{font-size:13px}.gt{color:var(--gold2)}
+.pill{font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:99px;border:1px solid var(--line);white-space:nowrap}
+.pill.ok{color:var(--ok);border-color:#24553a}.pill.bad{color:var(--bad);border-color:#6a2a1e}.pill.g{color:var(--gold2);border-color:#5d4a1c}
+.field{display:flex;flex-direction:column;gap:5px;min-width:0}.field label{font-size:13px;color:var(--muted)}
+.field input,.field select,.field textarea,.inp{background:#0e0d0b;border:1px solid var(--line);border-radius:8px;padding:11px 12px;width:100%;min-width:0;font-size:16px}
+.err{color:var(--bad);font-size:13.5px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:480px){.g2{grid-template-columns:1fr}}
+.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--gold);color:#16130a;padding:9px 16px;border-radius:99px;font-weight:600;font-size:13.5px;z-index:99;max-width:90vw;text-align:center}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.cam{position:relative;border-radius:14px;overflow:hidden;background:#000;border:1px solid var(--line);aspect-ratio:1/1;max-height:62vh;width:100%}
+.cam video{width:100%;height:100%;object-fit:cover;display:block}
+.cam .aim{position:absolute;inset:14%;border:3px solid var(--gold);border-radius:16px;box-shadow:0 0 0 2000px rgba(0,0,0,.35);pointer-events:none}
+.cam .msg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;color:var(--muted)}
+.res{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;color:#fff;padding:24px}
+.res.ok{background:var(--okbg)}.res.bad{background:var(--badbg)}
+.res .ico{width:96px;height:96px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center;font-size:54px;line-height:1}
+.res .big{font:700 34px var(--display)}.res .name{font:600 26px var(--display)}.res .det{font-size:17px;opacity:.95}
+.res .btn{margin-top:18px;background:rgba(255,255,255,.2);color:#fff;font-size:17px;padding:16px 30px}
+.count{font:700 20px var(--display);font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><img src="assets/logo.png" alt=""><div class="grow"><b>Ticket scanner</b><span>Egyptians United in USA</span></div><span class="small muted" id="who"></span><button class="link" id="out" hidden>Sign out</button></div></header>
+<main><div class="wrap stack" id="view"><p class="muted">Loading…</p></div></main>
+<script src="assets/ev/jsqr.js"></script>
+<script>
+(function(){
+var KEY='egyus.admin.tok',ADM='admin-api/',API='events-api/',view=document.getElementById('view');
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function tok(){try{var v=JSON.parse(localStorage.getItem(KEY)||'null');return v&&v.t?v.t:''}catch(e){return ''}}
+function setTok(t,n){try{localStorage.setItem(KEY,JSON.stringify({t:t,n:n}))}catch(e){}}
+function clearTok(){try{localStorage.removeItem(KEY)}catch(e){}}
+function toast(m){var d=document.createElement('div');d.className='toast';d.textContent=m;document.body.appendChild(d);setTimeout(function(){d.remove()},2600)}
+function call(url,body,raw){var o={headers:{'Authorization':'Bearer '+tok()},cache:'no-store'};
+  if(body instanceof FormData){o.method='POST';o.body=body}else if(body){o.method='POST';o.headers['Content-Type']='application/json';o.body=JSON.stringify(body)}
+  return fetch(url,o).then(function(r){if(r.status===401){clearTok();signIn();throw new Error('sign_in')}if(raw)return r;return r.json().then(function(j){j._status=r.status;return j})})}
+function pad(n){return (n<10?'0':'')+n}
+function dMDY(d){return pad(d.getMonth()+1)+'/'+pad(d.getDate())+'/'+d.getFullYear()}
+function hm(d){var h=d.getHours();return (h%12||12)+':'+pad(d.getMinutes())+' '+(h>=12?'PM':'AM')}
+function utc(s){return new Date(String(s).replace(' ','T')+'Z')}
+function localDT(s){var p=String(s).match(/(\d+)-(\d+)-(\d+)[ T](\d+):(\d+)/);return p?new Date(+p[1],p[2]-1,+p[3],+p[4],+p[5]):new Date(NaN)}
+var LOGIN_MSG={wrong_details:'That email or password is not right.',locked:'Too many tries. Wait 15 minutes and try again.',too_short:'Use at least 10 characters.',wrong_current:'The temporary password is not right.',same_as_before:'Choose a password different from the temporary one.'};
+function signIn(msg){document.getElementById('out').hidden=true;document.getElementById('who').textContent='';
+  view.innerHTML='<form class="card stack" id="fIn" style="max-width:420px;margin:0 auto;width:100%"><h2>Sign in</h2><p class="small muted">'+esc(msg||'Use your Egyptians United in USA panel account.')+'</p><div class="field"><label for="inE">Email</label><input id="inE" type="email" autocomplete="username" inputmode="email" required></div><div class="field"><label for="inP">Password</label><input id="inP" type="password" autocomplete="current-password" required></div><div class="err" id="inErr"></div><button class="btn gold full" type="submit">Sign in</button></form>';
+  document.getElementById('fIn').addEventListener('submit',function(e){e.preventDefault();var b=this.querySelector('button');b.disabled=true;var pw=document.getElementById('inP').value;
+    fetch(ADM+'login.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:document.getElementById('inE').value.trim(),password:pw})}).then(function(r){return r.json()}).then(function(j){
+      if(!j.ok){b.disabled=false;document.getElementById('inErr').textContent=LOGIN_MSG[j.error]||'Sign-in did not work. Please try again.';return}
+      setTok(j.token,j.name||j.email);if(j.mustChange)newPass(pw);else start()}).catch(function(){b.disabled=false;document.getElementById('inErr').textContent='No connection. Please try again.'})})}
+function newPass(cur){view.innerHTML='<form class="card stack" id="fPw" style="max-width:420px;margin:0 auto;width:100%"><h2>Choose your password</h2><p class="small muted">Your temporary password works only once. Choose your own, at least 10 characters.</p><div class="field"><label for="pwN">New password</label><input id="pwN" type="password" autocomplete="new-password" minlength="10" required></div><div class="err" id="pwErr"></div><button class="btn gold full" type="submit">Save and continue</button></form>';
+  document.getElementById('fPw').addEventListener('submit',function(e){e.preventDefault();call(ADM+'password.php',{current:cur,password:document.getElementById('pwN').value}).then(function(j){if(j.ok)start();else document.getElementById('pwErr').textContent=LOGIN_MSG[j.error]||'Could not save the password.'})})}
+document.getElementById('out').addEventListener('click',function(){var t=tok();fetch(ADM+'logout.php',{method:'POST',headers:{'Authorization':'Bearer '+t}}).catch(function(){});clearTok();signIn()});
+function signedIn(name,role){document.getElementById('who').textContent=name||'';document.getElementById('out').hidden=false}
+
+var EV=[],eid=0,stream=null,busy=false,last='',lastAt=0,timer=null,canvas=document.createElement('canvas'),ctx=canvas.getContext('2d',{willReadFrequently:true});
+function start(){call(API+'scan.php').then(function(j){
+  if(j.error==='not_allowed'){view.innerHTML='<div class="card stack"><h2>No scanner access</h2><p class="muted">This account cannot scan tickets. Ask the panel owner for a Scanner account.</p></div>';document.getElementById('out').hidden=false;return}
+  signedIn(j.name,j.role);EV=j.events||[];
+  if(!EV.length){view.innerHTML='<div class="card"><h2>No events to scan</h2><p class="muted">There is no published event right now.</p></div>';return}
+  var saved=0;try{saved=+sessionStorage.getItem('egyus.scan.ev')||0}catch(e){}
+  var now=Date.now(),best=EV[0];EV.forEach(function(e){if(Math.abs(localDT(e.starts_at)-now)<Math.abs(localDT(best.starts_at)-now))best=e});
+  eid=EV.some(function(e){return e.id===saved})?saved:best.id;draw()}).catch(function(){})}
+function cur(){return EV.filter(function(e){return e.id===eid})[0]}
+function draw(){var e=cur();
+  view.innerHTML='<div class="row"><div class="field grow"><label for="sEv">Scanning for</label><select id="sEv">'+EV.map(function(x){return '<option value="'+x.id+'"'+(x.id===eid?' selected':'')+'>'+esc(x.title)+' · '+dMDY(localDT(x.starts_at))+'</option>'}).join('')+'</select></div><div style="text-align:right"><div class="count" id="cnt">'+e.attended+' / '+e.booked+'</div><div class="small muted">checked in</div></div></div>'+
+   '<div class="cam"><video id="vid" playsinline muted></video><div class="aim" id="aim" hidden></div><div class="msg" id="camMsg"><div class="stack" style="align-items:center"><p>The camera reads the QR code on the guest&#39;s ticket.</p><button class="btn gold" id="camOn" type="button">Start camera</button></div></div></div>'+
+   '<form class="card stack" id="fMan"><h3>Camera will not read it? Type the ticket code</h3><div class="row"><input class="inp grow" id="mCode" placeholder="EGY-XXXX-XXXX" autocapitalize="characters" autocomplete="off" style="flex:1"><button class="btn ghost" type="submit">Check</button></div></form>';
+  document.getElementById('sEv').addEventListener('change',function(){eid=+this.value;try{sessionStorage.setItem('egyus.scan.ev',eid)}catch(e){}stop();draw()});
+  document.getElementById('camOn').addEventListener('click',camera);
+  document.getElementById('fMan').addEventListener('submit',function(ev){ev.preventDefault();var c=document.getElementById('mCode').value.trim();if(c)check(c)});
+  if(stream)attach()}
+function camera(){var m=document.getElementById('camMsg');
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){m.innerHTML='<p>This browser cannot open the camera. Type the ticket code below instead.</p>';return}
+  navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}},audio:false}).then(function(s){stream=s;attach()})
+   .catch(function(){m.innerHTML='<div class="stack" style="align-items:center"><p>Camera access was blocked. Allow the camera for egyus.org in your browser settings, then try again. You can also type the ticket code below.</p><button class="btn gold" id="camOn2" type="button">Try again</button></div>';document.getElementById('camOn2').addEventListener('click',camera)})}
+function attach(){var v=document.getElementById('vid');v.srcObject=stream;v.play().catch(function(){});document.getElementById('camMsg').hidden=true;document.getElementById('aim').hidden=false;loop()}
+function stop(){if(stream){stream.getTracks().forEach(function(t){t.stop()});stream=null}}
+function loop(){if(!stream)return;var v=document.getElementById('vid');
+  if(v&&!busy&&v.readyState>=2&&v.videoWidth){var w=v.videoWidth,h=v.videoHeight,s=Math.min(w,h),sc=Math.min(1,640/s);canvas.width=canvas.height=Math.round(s*sc);
+    ctx.drawImage(v,(w-s)/2,(h-s)/2,s,s,0,0,canvas.width,canvas.height);
+    var q=null;try{q=jsQR(ctx.getImageData(0,0,canvas.width,canvas.height).data,canvas.width,canvas.height,{inversionAttempts:'dontInvert'})}catch(e){}
+    if(q&&q.data&&!(q.data===last&&Date.now()-lastAt<4000)){last=q.data;lastAt=Date.now();check(q.data)}}
+  setTimeout(function(){requestAnimationFrame(loop)},120)}
+function when(s){var d=utc(s);return hm(d)+(dMDY(d)!==dMDY(new Date())?' on '+dMDY(d):'')}
+function check(code){if(busy)return;busy=true;
+  call(API+'scan.php',{event_id:eid,code:code}).then(function(j){var ok=j.result==='ok',big,det='';
+    if(ok){big='Welcome';det=(j.type||'')+(j.of>1?' · ticket '+j.seq+' of '+j.of:'')}
+    else if(j.result==='used'){big='Already used';det='Checked in at '+when(j.used_at)+' by '+(j.used_by||'the door team')+'.'}
+    else if(j.result==='wrong_event'){big='Wrong event';det='This ticket is for '+(j.detail||'another event')+'.'}
+    else if(j.result==='cancelled'){big='Cancelled ticket';det='This ticket was cancelled. Do not admit.'}
+    else if(j.result==='invalid'){big='Not valid';det='No ticket matches this code. Ask the guest to open the ticket from their email.'}
+    else{big='Could not check';det='Please try again.'}
+    if(typeof j.attended==='number'){var e=cur();e.attended=j.attended;e.booked=j.booked;var c=document.getElementById('cnt');if(c)c.textContent=j.attended+' / '+j.booked}
+    show(ok,big,j.name||'',det)}).catch(function(x){if(x.message==='sign_in'){busy=false;return}show(false,'No connection','','The ticket was not checked. Check the phone signal and scan again.')})}
+function show(ok,big,name,det){try{if(navigator.vibrate)navigator.vibrate(ok?80:[120,80,120])}catch(e){}
+  var d=document.createElement('div');d.className='res '+(ok?'ok':'bad');d.setAttribute('role','alert');
+  d.innerHTML='<div class="ico">'+(ok?'✓':'✕')+'</div><div class="big">'+esc(big)+'</div><div class="name">'+esc(name)+'</div><div class="det">'+esc(det)+'</div><button class="btn" type="button">Scan next ticket</button>';
+  function close(){clearTimeout(timer);d.remove();busy=false;lastAt=Date.now();var m=document.getElementById('mCode');if(m)m.value=''}
+  d.querySelector('button').addEventListener('click',close);document.body.appendChild(d);if(ok)timer=setTimeout(close,2500)}
+document.addEventListener('visibilitychange',function(){if(document.hidden)stop();else if(tok()&&eid&&document.getElementById('vid')&&!stream)draw()});
+if(tok())start();else signIn('Sign in with your Scanner account.');
+})();
+</script>
+</body>
+</html>

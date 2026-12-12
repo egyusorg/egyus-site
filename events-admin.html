@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="favicon.ico?v=2" sizes="any">
+<title>Events | Egyptians United in USA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600&family=Outfit:wght@500;600;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0a07;--panel:#16130a;--panel2:#1b1810;--line:#2c2718;--gold:#D4A437;--gold2:#F1D58A;--text:#F5F0E4;--muted:#B5AC98;--ok:#49b874;--bad:#e2664d;--okbg:#1c6e3f;--badbg:#9c2a1b;
+ --display:"Outfit","Alexandria",system-ui,sans-serif;--body:"Figtree","Alexandria",system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--text);font:400 15px/1.5 var(--body)}
+h1,h2,h3{font-family:var(--display);font-weight:600;margin:0;line-height:1.25}h1{font-size:22px}h2{font-size:18px}h3{font-size:15px}
+p{margin:0}a{color:var(--gold2)}button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px}
+.top{border-bottom:1px solid var(--line);background:#060606;padding-top:env(safe-area-inset-top)}
+.top .wrap{display:flex;align-items:center;gap:12px;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
+.top img{width:36px;height:36px;border-radius:50%;background:#fff}
+.top b{font:600 15px var(--display);display:block}.top span{font-size:12px;color:var(--muted)}
+.grow{flex:1;min-width:0}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.stack{display:flex;flex-direction:column;gap:14px}main{padding:18px 0 calc(48px + env(safe-area-inset-bottom))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border-radius:8px;border:1px solid transparent;font:600 14.5px var(--body);cursor:pointer;text-decoration:none}
+.gold{background:var(--gold);color:#16130a}.ghost{border-color:var(--line);background:var(--panel2);color:var(--text)}
+.btn.sm{padding:7px 12px;font-size:13px}.btn.full{width:100%}.btn[disabled]{opacity:.5;cursor:wait}
+.link{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;font-size:13px;padding:4px}
+.muted{color:var(--muted)}.small{font-size:13px}.gt{color:var(--gold2)}
+.pill{font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:99px;border:1px solid var(--line);white-space:nowrap}
+.pill.ok{color:var(--ok);border-color:#24553a}.pill.bad{color:var(--bad);border-color:#6a2a1e}.pill.g{color:var(--gold2);border-color:#5d4a1c}
+.field{display:flex;flex-direction:column;gap:5px;min-width:0}.field label{font-size:13px;color:var(--muted)}
+.field input,.field select,.field textarea,.inp{background:#0e0d0b;border:1px solid var(--line);border-radius:8px;padding:11px 12px;width:100%;min-width:0;font-size:16px}
+.err{color:var(--bad);font-size:13.5px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:480px){.g2{grid-template-columns:1fr}}
+.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--gold);color:#16130a;padding:9px 16px;border-radius:99px;font-weight:600;font-size:13.5px;z-index:99;max-width:90vw;text-align:center}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px}
+.tile b{display:block;font:700 26px var(--display);font-variant-numeric:tabular-nums}.tile span{font-size:12.5px;color:var(--muted)}
+.bar{height:8px;background:#0e0d0b;border-radius:99px;overflow:hidden;border:1px solid var(--line)}.bar i{display:block;height:100%;background:var(--gold)}
+.sub{display:flex;gap:4px;border-bottom:1px solid var(--line);overflow-x:auto}
+.sub button{background:none;border:0;border-bottom:2px solid transparent;padding:10px 12px;color:var(--muted);cursor:pointer;font-weight:600;font-size:14px;white-space:nowrap}
+.sub button.on{color:var(--gold2);border-color:var(--gold)}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13.5px;min-width:820px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--muted);font-weight:500;font-size:12px}
+td.n{font-variant-numeric:tabular-nums}tr.off td{opacity:.5}
+.evl{display:flex;gap:14px;align-items:center;flex-wrap:wrap;cursor:pointer;text-align:left;width:100%;color:inherit}
+.evl:hover{border-color:var(--gold)}
+.li{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}.li:first-child{border-top:0}
+.trow{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,2fr) 90px 34px;gap:8px;align-items:end}
+@media(max-width:560px){.trow{grid-template-columns:1fr 90px 34px}.trow .ar{grid-column:1/-1;order:2}}
+.x{background:none;border:1px solid var(--line);border-radius:8px;height:44px;cursor:pointer;color:var(--muted)}
+.covp{width:100%;max-width:320px;aspect-ratio:16/8;object-fit:cover;border-radius:10px;border:1px solid var(--line);display:block}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><img src="assets/logo.png" alt=""><div class="grow"><b>Events</b><span>Egyptians United in USA</span></div><span class="small muted" id="who"></span><button class="link" id="out" hidden>Sign out</button></div></header>
+<main><div class="wrap stack" id="view"><p class="muted">Loading…</p></div></main>
+<script>
+(function(){
+var KEY='egyus.admin.tok',ADM='admin-api/',API='events-api/',view=document.getElementById('view');
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function tok(){try{var v=JSON.parse(localStorage.getItem(KEY)||'null');return v&&v.t?v.t:''}catch(e){return ''}}
+function setTok(t,n){try{localStorage.setItem(KEY,JSON.stringify({t:t,n:n}))}catch(e){}}
+function clearTok(){try{localStorage.removeItem(KEY)}catch(e){}}
+function toast(m){var d=document.createElement('div');d.className='toast';d.textContent=m;document.body.appendChild(d);setTimeout(function(){d.remove()},2600)}
+function call(url,body,raw){var o={headers:{'Authorization':'Bearer '+tok()},cache:'no-store'};
+  if(body instanceof FormData){o.method='POST';o.body=body}else if(body){o.method='POST';o.headers['Content-Type']='application/json';o.body=JSON.stringify(body)}
+  return fetch(url,o).then(function(r){if(r.status===401){clearTok();signIn();throw new Error('sign_in')}if(raw)return r;return r.json().then(function(j){j._status=r.status;return j})})}
+function pad(n){return (n<10?'0':'')+n}
+function dMDY(d){return pad(d.getMonth()+1)+'/'+pad(d.getDate())+'/'+d.getFullYear()}
+function hm(d){var h=d.getHours();return (h%12||12)+':'+pad(d.getMinutes())+' '+(h>=12?'PM':'AM')}
+function utc(s){return new Date(String(s).replace(' ','T')+'Z')}
+function localDT(s){var p=String(s).match(/(\d+)-(\d+)-(\d+)[ T](\d+):(\d+)/);return p?new Date(+p[1],p[2]-1,+p[3],+p[4],+p[5]):new Date(NaN)}
+var LOGIN_MSG={wrong_details:'That email or password is not right.',locked:'Too many tries. Wait 15 minutes and try again.',too_short:'Use at least 10 characters.',wrong_current:'The temporary password is not right.',same_as_before:'Choose a password different from the temporary one.'};
+function signIn(msg){document.getElementById('out').hidden=true;document.getElementById('who').textContent='';
+  view.innerHTML='<form class="card stack" id="fIn" style="max-width:420px;margin:0 auto;width:100%"><h2>Sign in</h2><p class="small muted">'+esc(msg||'Use your Egyptians United in USA panel account.')+'</p><div class="field"><label for="inE">Email</label><input id="inE" type="email" autocomplete="username" inputmode="email" required></div><div class="field"><label for="inP">Password</label><input id="inP" type="password" autocomplete="current-password" required></div><div class="err" id="inErr"></div><button class="btn gold full" type="submit">Sign in</button></form>';
+  document.getElementById('fIn').addEventListener('submit',function(e){e.preventDefault();var b=this.querySelector('button');b.disabled=true;var pw=document.getElementById('inP').value;
+    fetch(ADM+'login.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:document.getElementById('inE').value.trim(),password:pw})}).then(function(r){return r.json()}).then(function(j){
+      if(!j.ok){b.disabled=false;document.getElementById('inErr').textContent=LOGIN_MSG[j.error]||'Sign-in did not work. Please try again.';return}
+      setTok(j.token,j.name||j.email);if(j.mustChange)newPass(pw);else start()}).catch(function(){b.disabled=false;document.getElementById('inErr').textContent='No connection. Please try again.'})})}
+function newPass(cur){view.innerHTML='<form class="card stack" id="fPw" style="max-width:420px;margin:0 auto;width:100%"><h2>Choose your password</h2><p class="small muted">Your temporary password works only once. Choose your own, at least 10 characters.</p><div class="field"><label for="pwN">New password</label><input id="pwN" type="password" autocomplete="new-password" minlength="10" required></div><div class="err" id="pwErr"></div><button class="btn gold full" type="submit">Save and continue</button></form>';
+  document.getElementById('fPw').addEventListener('submit',function(e){e.preventDefault();call(ADM+'password.php',{current:cur,password:document.getElementById('pwN').value}).then(function(j){if(j.ok)start();else document.getElementById('pwErr').textContent=LOGIN_MSG[j.error]||'Could not save the password.'})})}
+document.getElementById('out').addEventListener('click',function(){var t=tok();fetch(ADM+'logout.php',{method:'POST',headers:{'Authorization':'Bearer '+t}}).catch(function(){});clearTok();signIn()});
+function signedIn(name,role){document.getElementById('who').textContent=name||'';document.getElementById('out').hidden=false}
+
+var EVS=[],CAN=false,cur=null,tab='guests',G=null,q='',poll=null,draft=null;
+function start(){clearInterval(poll);call(API+'admin_events.php').then(function(j){
+  if(j.error==='not_allowed'){document.getElementById('out').hidden=false;view.innerHTML='<div class="card stack"><h2>No access to events</h2><p class="muted">This account cannot open the events section. Scanner accounts use the <a href="scan.html">ticket scanner</a>.</p></div>';return}
+  signedIn(j.name,j.role);EVS=j.events||[];CAN=!!j.canManage;list()}).catch(function(){})}
+function evDate(s){var d=localDT(s);return dMDY(d)+' at '+hm(d)}
+function list(){cur=null;clearInterval(poll);
+  var h='<div class="row"><h1 class="grow">Events</h1><a class="btn ghost sm" href="admin.html">Members panel</a><a class="btn ghost sm" href="scan.html">Scanner</a>'+(CAN?'<button class="btn gold sm" data-a="new">New event</button>':'')+'</div>';
+  if(!EVS.length)h+='<div class="card muted">No events yet.'+(CAN?' Press New event to create the first one.':'')+'</div>';
+  h+=EVS.map(function(e){return '<button class="card evl" data-a="open" data-id="'+e.id+'"><div class="grow"><h2>'+esc(e.title_en)+'</h2><div class="small muted">'+evDate(e.starts_at)+' · '+esc(e.venue)+'</div></div><span class="pill '+(e.published?'ok':'bad')+'">'+(e.published?'Published':'Draft')+'</span><span class="small muted" style="font-variant-numeric:tabular-nums">'+e.booked+' booked · '+e.attended+' in · '+e.remaining+' left</span></button>'}).join('');
+  view.innerHTML=h}
+function open(id){cur=EVS.filter(function(e){return e.id===id})[0];if(!cur)return list();tab='guests';q='';G=null;event();loadG();clearInterval(poll);poll=setInterval(function(){if(cur&&tab!=='edit'&&!document.hidden)loadG(true)},15000)}
+function loadG(quiet){if(!cur)return;var id=cur.id;call(API+'guests.php?event_id='+id).then(function(j){if(!cur||cur.id!==id||!j.ok)return;G=j;cur.booked=j.booked;cur.attended=j.attended;cur.remaining=j.remaining;
+  if(quiet){tiles();if(tab==='guests')rows();else if(tab==='log')body()}else event()}).catch(function(){})}
+function tiles(){var t=document.getElementById('tiles');if(!t)return;var e=cur;
+  t.innerHTML='<div class="tile"><b>'+e.booked+'</b><span>Booked</span></div><div class="tile"><b style="color:var(--ok)">'+e.attended+'</b><span>Attended</span></div><div class="tile"><b class="gt">'+e.remaining+'</b><span>Remaining</span></div>'}
+function event(){var e=cur;
+  var h='<div class="row"><button class="link" data-a="list">← All events</button><span class="grow"></span><span class="pill '+(e.published?'ok':'bad')+'">'+(e.published?'Published':'Draft')+'</span>'+(CAN?'<button class="btn ghost sm" data-a="pub">'+(e.published?'Unpublish':'Publish')+'</button>':'')+'</div>'+
+   '<div><h1>'+esc(e.title_en)+'</h1><p class="small muted">'+evDate(e.starts_at)+' · '+esc(e.venue)+(e.published?' · <a href="events.html?e='+encodeURIComponent(e.slug)+'" target="_blank" rel="noopener">Open booking page</a>':'')+'</p></div>'+
+   '<div class="tiles" id="tiles"></div>'+
+   '<div class="card stack" style="gap:10px"><div class="row small"><span class="grow muted">Capacity '+e.capacity+'</span><span class="muted">'+(e.capacity?Math.round(e.booked/e.capacity*100):0)+'% booked</span></div><div class="bar"><i style="width:'+(e.capacity?Math.min(100,e.booked/e.capacity*100):0)+'%"></i></div>'+
+     e.types.map(function(t){return '<div class="row small"><span class="grow">'+esc(t.name)+' <span class="muted">· Free</span></span><span class="muted" style="font-variant-numeric:tabular-nums">'+t.booked+' of '+t.qty+'</span></div>'}).join('')+'</div>'+
+   '<div class="sub">'+[['guests','Guest list'],['log','Scan log']].concat(CAN?[['edit','Edit event']]:[]).map(function(x){return '<button class="'+(tab===x[0]?'on':'')+'" data-a="tab" data-id="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div><div id="body" class="stack"></div>';
+  view.innerHTML=h;tiles();body()}
+function stamp(s){if(!s)return '';var d=utc(s);return dMDY(d)+' '+hm(d)}
+function body(){var b=document.getElementById('body');if(!b)return;
+  if(tab==='edit'){b.innerHTML=form(cur);return}
+  if(!G){b.innerHTML='<p class="muted">Loading…</p>';return}
+  if(tab==='log'){b.innerHTML='<div class="card">'+(G.scans.length?G.scans.map(function(s){var ok=s.result==='ok';return '<div class="li"><span class="pill '+(ok?'ok':'bad')+'">'+({ok:'Checked in',used:'Already used',invalid:'Not valid',wrong_event:'Wrong event',cancelled:'Cancelled'}[s.result]||esc(s.result))+'</span><div class="grow"><b>'+esc(s.guest||'Unknown')+'</b><div class="small muted">'+esc(s.seen)+' · by '+esc(s.by_name||s.by_email)+'</div></div><span class="small muted">'+stamp(s.at)+'</span></div>'}).join(''):'<p class="muted small">No scans yet for this event.</p>')+'</div><p class="small muted">The last 200 scans, including refused ones.</p>';return}
+  b.innerHTML='<div class="row"><input class="inp grow" id="gq" placeholder="Search name, email, phone or ticket" value="'+esc(q)+'" style="flex:1">'+(CAN?'<button class="btn ghost sm" data-a="csv">Export guest list</button>':'')+'</div><div class="scroll card" style="padding:4px 6px"><table><thead><tr><th>Name</th><th>Status</th><th>Ticket</th><th>Type</th><th>Email</th><th>Phone</th><th>Booked</th>'+(CAN?'<th></th>':'')+'</tr></thead><tbody id="rows"></tbody></table></div>';rows()}
+function rows(){var r=document.getElementById('rows');if(!r||!G)return;var s=q.toLowerCase();
+  var a=G.guests.filter(function(g){return !s||(g.name+' '+g.email+' '+g.phone+' '+g.code).toLowerCase().indexOf(s)>-1});
+  r.innerHTML=a.length?a.map(function(g){var off=g.status!=='confirmed';return '<tr class="'+(off?'off':'')+'"><td><b>'+esc(g.name)+'</b>'+(g.of>1?' <span class="muted">'+g.seq+'/'+g.of+'</span>':'')+'</td><td>'+(off?'<span class="pill bad">Cancelled</span>':g.used_at?'<span class="pill ok">In '+hm(utc(g.used_at))+'</span>':'<span class="pill">Booked</span>')+'</td><td class="n">'+esc(g.code)+'</td><td>'+esc(g.type)+'</td><td>'+esc(g.email)+'</td><td class="n">'+esc(g.phone)+'</td><td class="n">'+stamp(g.booked_at)+'</td>'+
+    (CAN?'<td>'+(off?'<button class="btn ghost sm" data-a="g" data-do="restore" data-id="'+g.id+'">Restore</button>':(g.used_at?'':'<button class="btn ghost sm" data-a="g" data-do="checkin" data-id="'+g.id+'">Check in</button> ')+'<button class="btn ghost sm" data-a="g" data-do="resend" data-id="'+g.id+'">Resend email</button> <button class="btn ghost sm" data-a="g" data-do="cancel" data-id="'+g.id+'">Cancel</button>')+'</td>':'')+'</tr>'}).join(''):'<tr><td colspan="8" class="muted">'+(G.guests.length?'No guests match.':'No bookings yet.')+'</td></tr>'}
+function trow(t){return '<div class="trow" data-tid="'+(t.id||0)+'"><div class="field"><label>Ticket type</label><input class="tn" value="'+esc(t.name||'')+'" placeholder="General admission"></div><div class="field ar"><label>Name in Arabic</label><input class="ta" lang="ar" dir="rtl" value="'+esc(t.name_ar||'')+'"></div><div class="field"><label>How many</label><input class="tq" type="number" min="0" inputmode="numeric" value="'+(t.qty!=null?t.qty:'')+'"></div><button type="button" class="x" data-a="trm" aria-label="Remove ticket type"'+(t.booked?' disabled title="Has bookings"':'')+'>✕</button></div>'}
+function form(e){e=e||{types:[{name:'General admission',qty:100}],capacity:100,starts_at:''};
+  return '<form class="card stack" id="fEv"><h2>'+(e.id?'Edit event':'New event')+'</h2>'+
+  '<div class="field"><label for="eEn">Title (English)</label><input id="eEn" value="'+esc(e.title_en||'')+'" required></div>'+
+  '<div class="field"><label for="eAr">Title (Arabic)</label><input id="eAr" lang="ar" dir="rtl" value="'+esc(e.title_ar||'')+'"></div>'+
+  '<div class="g2"><div class="field"><label for="eDt">Date and start time</label><input id="eDt" type="datetime-local" value="'+esc((e.starts_at||'').replace(' ','T'))+'" required></div><div class="field"><label for="eCap">Capacity (total guests)</label><input id="eCap" type="number" min="1" inputmode="numeric" value="'+esc(e.capacity||'')+'" required></div></div>'+
+  '<div class="field"><label for="eVen">Venue</label><input id="eVen" value="'+esc(e.venue||'')+'"></div>'+
+  '<div class="field"><label for="eAdr">Address</label><input id="eAdr" value="'+esc(e.address||'')+'" autocomplete="off"></div>'+
+  '<div class="field"><label for="eDe">Description (English)</label><textarea id="eDe" rows="4">'+esc(e.descr||'')+'</textarea></div>'+
+  '<div class="field"><label for="eDa">Description (Arabic)</label><textarea id="eDa" rows="4" lang="ar" dir="rtl">'+esc(e.descr_ar||'')+'</textarea></div>'+
+  '<div class="field"><label for="eCov">Cover photo (JPEG, PNG or WebP, wide photos look best)</label><input id="eCov" type="file" accept="image/jpeg,image/png,image/webp"><input type="hidden" id="eCovP" value="'+esc(e.cover||'')+'"><div id="covBox">'+(e.cover?'<img class="covp" src="'+esc(e.cover)+'" alt="Current cover">':'')+'</div></div>'+
+  '<h3>Ticket types <span class="muted small">· all free for now</span></h3><div class="stack" id="tys" style="gap:10px">'+e.types.map(trow).join('')+'</div><button type="button" class="btn ghost sm" data-a="tadd" style="align-self:flex-start">Add a ticket type</button>'+
+  '<div class="err" id="eErr"></div><div class="row"><button class="btn gold grow" type="submit">'+(e.id?'Save changes':'Save as draft')+'</button><button type="button" class="btn ghost" data-a="'+(e.id?'tabGuests':'list')+'">Cancel</button></div>'+
+  (e.id?'':'<p class="small muted">A new event stays hidden from the website until you press Publish.</p>')+'</form>'}
+var EMSG={title:'Enter the English title.',date:'Choose the date and start time.',capacity:'Capacity must be at least 1.',types:'Add at least one ticket type with a name.',cover:'The cover photo path is not valid.',capacity_below_booked:'Capacity cannot be lower than the tickets already booked.',too_big:'That photo is larger than 6 MB.',not_image:'That file is not a JPEG, PNG or WebP photo.'};
+function saveEv(f){var g=function(i){return document.getElementById(i).value.trim()},btn=f.querySelector('button[type=submit]'),err=document.getElementById('eErr');err.textContent='';
+  var types=[].map.call(f.querySelectorAll('.trow'),function(r){return {id:+r.getAttribute('data-tid')||0,name:r.querySelector('.tn').value.trim(),name_ar:r.querySelector('.ta').value.trim(),qty:+r.querySelector('.tq').value||0}});
+  var ev={id:cur?cur.id:0,title_en:g('eEn'),title_ar:g('eAr'),starts_at:g('eDt'),capacity:+g('eCap')||0,venue:g('eVen'),address:g('eAdr'),descr:g('eDe'),descr_ar:g('eDa'),cover:g('eCovP')};
+  btn.disabled=true;var file=document.getElementById('eCov').files[0],up=Promise.resolve();
+  if(file){var fd=new FormData();fd.append('file',file);up=call(API+'upload.php',fd).then(function(j){if(!j.ok)throw new Error(j.error||'upload');ev.cover=j.path})}
+  up.then(function(){return call(API+'admin_events.php',{do:'save',event:ev,types:types})}).then(function(j){btn.disabled=false;
+    if(!j.ok){err.textContent=EMSG[j.error]||'Could not save. Please try again.';return}
+    var i=-1;EVS.forEach(function(x,k){if(x.id===j.event.id)i=k});if(i>-1)EVS[i]=j.event;else EVS.unshift(j.event);toast(ev.id?'Saved':'Saved as draft. Press Publish to show it on the website.');open(j.event.id)})
+   .catch(function(x){btn.disabled=false;if(x.message!=='sign_in')err.textContent=EMSG[x.message]||'Could not save. Please try again.'})}
+var confirmEl=null;
+function ask(text,yes,fn){if(confirmEl)confirmEl.remove();var d=document.createElement('div');d.className='card stack';d.style.cssText='position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));max-width:440px;margin:0 auto;z-index:60;border-color:var(--gold);box-shadow:0 20px 60px #000';
+  d.innerHTML='<p>'+esc(text)+'</p><div class="row"><button class="btn gold grow">'+esc(yes)+'</button><button class="btn ghost">Keep as is</button></div>';var b=d.querySelectorAll('button');
+  b[0].addEventListener('click',function(){d.remove();fn()});b[1].addEventListener('click',function(){d.remove()});document.body.appendChild(d);confirmEl=d}
+document.addEventListener('click',function(ev){var b=ev.target.closest('[data-a]');if(!b)return;var a=b.getAttribute('data-a'),id=b.getAttribute('data-id');
+  if(a==='list')list();else if(a==='open')open(+id);
+  else if(a==='new'){cur=null;clearInterval(poll);view.innerHTML='<div class="row"><button class="link" data-a="list">← All events</button></div>'+form(null)}
+  else if(a==='tab'){tab=id;event()}else if(a==='tabGuests'){tab='guests';event()}
+  else if(a==='tadd'){document.getElementById('tys').insertAdjacentHTML('beforeend',trow({}))}
+  else if(a==='trm'){var rs=document.querySelectorAll('.trow');if(rs.length>1)b.closest('.trow').remove();else toast('An event needs at least one ticket type')}
+  else if(a==='pub'){var on=!cur.published,go=function(){call(API+'admin_events.php',{do:'publish',id:cur.id,on:on}).then(function(j){if(j.ok){cur.published=on;toast(on?'Published. It now shows on the website.':'Unpublished. Hidden from the website.');event()}})};
+    if(on)ask('Publish this event? It will show on the website and guests can book.','Publish',go);else ask('Unpublish this event? It will be hidden and booking stops. Existing tickets stay valid.','Unpublish',go)}
+  else if(a==='csv'){b.disabled=true;call(API+'guests.php?event_id='+cur.id+'&format=csv',null,true).then(function(r){return r.blob()}).then(function(bl){b.disabled=false;var u=URL.createObjectURL(bl),l=document.createElement('a');l.href=u;l.download='guest-list-'+cur.slug+'.csv';document.body.appendChild(l);l.click();l.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000)}).catch(function(){b.disabled=false;toast('Export did not work. Please try again.')})}
+  else if(a==='g'){var what=b.getAttribute('data-do'),run=function(){b.disabled=true;call(API+'guests.php',{do:what,id:+id}).then(function(j){b.disabled=false;
+      if(!j.ok){toast(j.error==='sold_out'?'No room left to restore this ticket.':'That did not work. Please try again.');return}
+      toast(what==='resend'?(j.emailed?'Ticket email sent again.':'The email could not be sent.'):what==='cancel'?'Ticket cancelled.':what==='restore'?'Ticket restored.':'Checked in.');loadG(true)}).catch(function(){b.disabled=false})};
+    if(what==='cancel')ask('Cancel this ticket? Its QR code will stop working at the door. You can restore it later.','Cancel ticket',run);else run()}});
+document.addEventListener('submit',function(ev){if(ev.target.id==='fEv'){ev.preventDefault();saveEv(ev.target)}});
+document.addEventListener('input',function(ev){if(ev.target.id==='gq'){q=ev.target.value;rows()}});
+document.addEventListener('change',function(ev){if(ev.target.id==='eCov'&&ev.target.files[0]){var u=URL.createObjectURL(ev.target.files[0]);document.getElementById('covBox').innerHTML='<img class="covp" src="'+u+'" alt="New cover preview">'}});
+if(tok())start();else signIn();
+})();
+</script>
+</body>
+</html>
