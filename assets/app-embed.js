@@ -18,7 +18,12 @@
     'html.in-app body{padding-top:0!important}' +
     'html.in-app main{padding-top:14px}' +
     /* bars that stick under the website header stick to the very top here, since that header is hidden */
-    'html.in-app .stabs{top:0!important}';
+    'html.in-app .stabs{top:0!important}' +
+    /* admin pages that strip their own padding when framed get it back inside the app */
+    'html.in-app.embed,html.in-app.embed body{background:#060606!important}' +
+    'html.in-app.embed .wrap{padding:0 14px!important}' +
+    'html.in-app.embed main{padding:14px 0 28px!important}' +
+    'html.in-app .evl{flex-wrap:wrap}html.in-app .evl .grow{flex:1 1 58%}';
   (document.head || de).appendChild(st);
   function ready() { try { window.parent.postMessage({ egy: 'ready', path: location.pathname, title: document.title }, '*'); } catch (e) {} }
   window.addEventListener('message', function (e) {
