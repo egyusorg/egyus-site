@@ -52,6 +52,7 @@ th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);white
 td.n{font-variant-numeric:tabular-nums}tr.off td{opacity:.5}
 .evl{display:flex;gap:14px;align-items:center;flex-wrap:wrap;cursor:pointer;text-align:left;width:100%;color:inherit}
 .evl:hover{border-color:var(--gold)}
+.evth{width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none;border:1.5px solid var(--gold);display:grid;place-items:center;background:#0e0d0b}.evth.none{color:var(--gold)}
 .li{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}.li:first-child{border-top:0}
 .trow{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,2fr) 90px 34px;gap:8px;align-items:end}
 @media(max-width:560px){.trow{grid-template-columns:1fr 90px 34px}.trow .ar{grid-column:1/-1;order:2}}
@@ -100,7 +101,7 @@ function evDate(s){var d=localDT(s);return dMDY(d)+' at '+hm(d)}
 function list(){cur=null;clearInterval(poll);
   var h='<div class="row"><h1 class="grow">Events</h1><a class="btn ghost sm" href="admin.html">Members panel</a><a class="btn ghost sm" href="scan.html">Scanner</a>'+(CAN?'<button class="btn gold sm" data-a="new">New event</button>':'')+'</div>';
   if(!EVS.length)h+='<div class="card muted">No events yet.'+(CAN?' Press New event to create the first one.':'')+'</div>';
-  h+=EVS.map(function(e){return '<button class="card evl" data-a="open" data-id="'+e.id+'"><div class="grow"><h2>'+esc(e.title_en)+'</h2><div class="small muted">'+evDate(e.starts_at)+' · '+esc(e.venue)+'</div></div><span class="pill '+(e.published?'ok':'bad')+'">'+(e.published?'Published':'Draft')+'</span><span class="small muted" style="font-variant-numeric:tabular-nums">'+e.booked+' booked · '+e.attended+' in · '+e.remaining+' left</span></button>'}).join('');
+  h+=EVS.map(function(e){return '<button class="card evl" data-a="open" data-id="'+e.id+'">'+(e.cover||(e.photos&&e.photos[0])?'<img class="evth" src="'+esc(e.cover||e.photos[0])+'" alt="" loading="lazy">':'<span class="evth none" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M2 20 9 8l4 7 2-3 7 8z"/></svg></span>')+'<div class="grow"><h2>'+esc(e.title_en)+'</h2><div class="small muted">'+evDate(e.starts_at)+' · '+esc(e.venue)+'</div></div><span class="pill '+(e.published?'ok':'bad')+'">'+(e.published?'Published':'Draft')+'</span><span class="small muted" style="font-variant-numeric:tabular-nums">'+e.booked+' booked · '+e.attended+' in · '+e.remaining+' left</span></button>'}).join('');
   view.innerHTML=h}
 function open(id){cur=EVS.filter(function(e){return e.id===id})[0];if(!cur)return list();tab='guests';q='';G=null;event();loadG();clearInterval(poll);poll=setInterval(function(){if(cur&&tab!=='edit'&&!document.hidden)loadG(true)},15000)}
 function loadG(quiet){if(!cur)return;var id=cur.id;call(API+'guests.php?event_id='+id).then(function(j){if(!cur||cur.id!==id||!j.ok)return;G=j;cur.booked=j.booked;cur.attended=j.attended;cur.remaining=j.remaining;
