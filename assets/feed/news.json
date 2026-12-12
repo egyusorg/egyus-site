@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-10T04:13:12.878Z",
- "count": 10,
+ "generated": "2026-12-11T19:14:22.398Z",
+ "count": 11,
  "items": [
   {
    "kind": "news",
@@ -52,6 +52,32 @@
    "link": "",
    "where": "",
    "page": "https://egyus.org/n/dialogue-forum.html"
+  },
+  {
+   "kind": "news",
+   "date": "2026-12-06",
+   "title": {
+    "en": "Egyptians United in USA Congratulates Maestro Adel Eskander as Layali Zaman Shines Before More Than 1,750 Guests in Beverly Hills",
+    "ar": "الاتحاد العام للمصريين في امريكا يهنّئ المايسترو عادل إسكندر بتألّق «ليالي زمان» أمام أكثر من 1750 ضيفًا في بيفرلي هيلز"
+   },
+   "text": {
+    "en": "Prepared by: Wael Lotfallah\n\nEgyptians United in USA, led by its President, businessman Rafat Salib, and its two Vice Presidents, Eng. Hesham Seteita and Mr. Essam Youssef, extends its heartfelt congratulations, on behalf of all its members, to Maestro Adel Eskander, Chair of the Union's Arts Committee and founder of the Layali Zaman Orchestra in the United States. The Union also congratulates the orchestra's members, artists, musicians and technical crew on the great success of the orchestra's annual concert, held on December 6, 2026, in Beverly Hills, California, before an audience of more than 1,750 guests.\n\nThe Union takes great pride in this achievement, the fruit of years of hard work, creativity and perseverance, and another milestone in Maestro Adel Eskander's artistic career in the United States. The remarkable turnout reflected the audience's affection for the orchestra and appreciation for its work, and reaffirmed the power of Arabic music to cross borders and bring generations together around a shared musical heritage.\n\nThe Union thanks everyone who helped make the concert a success, with special thanks to the production team, the supporters and the audience, whose presence and enthusiasm made the evening memorable. The Union wishes Maestro Adel Eskander and the Layali Zaman Orchestra continued success as they bring Arabic music to an even wider audience.\n\nPublished by: Egyptians United in USA",
+    "ar": "إعداد: وائل لطف الله\n\nيتقدّم الاتحاد العام للمصريين في امريكا، برئاسة رجل الأعمال السيد رأفت صليب، ونائبَيه المهندس هشام ستيته والأستاذ عصام يوسف، وباسم جميع أعضائه، بخالص التهاني القلبية إلى المايسترو عادل إسكندر، رئيس اللجنة الفنية بالاتحاد ومؤسس أوركسترا «ليالي زمان» في الولايات المتحدة، وإلى جميع أعضاء الأوركسترا من فنانين وعازفين وفنيين، بمناسبة النجاح الكبير لحفلها السنوي الذي أُقيم في 6 ديسمبر 2026 بمدينة بيفرلي هيلز بولاية كاليفورنيا، بحضور أكثر من 1750 ضيفًا.\n\nويعرب الاتحاد عن اعتزازه بهذا النجاح، الذي جاء ثمرةً لسنوات من العمل والإبداع والمثابرة، ويُضاف إلى مسيرة المايسترو عادل إسكندر الفنية في الولايات المتحدة. وقد عكس الإقبال اللافت محبة الجمهور للأوركسترا وتقديره لما تقدّمه، وأكّد قدرة الموسيقى العربية على عبور الحدود وجمع الأجيال حول تراثها.\n\nويثمّن الاتحاد جهود كل من أسهم في إنجاح الحفل، ويخصّ بالشكر فريق العمل والداعمين والجمهور الذي شارك بحضوره وتفاعله في صنع هذه الأمسية المميزة. ويتمنّى للمايسترو عادل إسكندر ولأوركسترا «ليالي زمان» مزيدًا من النجاح والتألّق، ومواصلة تقديم الموسيقى العربية إلى جمهور أوسع.\n\nنشر: الاتحاد العام للمصريين في امريكا"
+   },
+   "image": "https://egyus.org/assets/layali-zaman-1.jpg",
+   "share": "https://egyus.org/assets/layali-zaman-share.jpg",
+   "photos": [
+    "https://egyus.org/assets/layali-zaman-2.jpg",
+    "https://egyus.org/assets/layali-zaman-3.jpg",
+    "https://egyus.org/assets/layali-zaman-4.jpg"
+   ],
+   "credit": {
+    "en": "Photos: Ayman Saad",
+    "ar": "الصور: أيمن سعد"
+   },
+   "link": "",
+   "where": "Beverly Hills, California",
+   "page": "https://egyus.org/n/layali-zaman.html"
   },
   {
    "kind": "media",
