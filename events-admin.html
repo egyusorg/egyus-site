@@ -35,8 +35,12 @@ p{margin:0}a{color:var(--gold2)}button,input,select,textarea{font:inherit;color:
 .err{color:var(--bad);font-size:13.5px}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:480px){.g2{grid-template-columns:1fr}}
 .toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--gold);color:#16130a;padding:9px 16px;border-radius:99px;font-weight:600;font-size:13.5px;z-index:99;max-width:90vw;text-align:center}
+.tnav{display:flex;gap:6px 16px;flex-wrap:wrap;width:100%;font-size:13.5px;border-top:1px solid var(--line);padding-top:8px}.tnav a{color:var(--muted);text-decoration:none;padding:4px 0}.tnav a:hover{color:var(--gold2)}.brandl{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;flex:1;min-width:0}
+.tfoot{border-top:1px solid var(--line);padding:16px 0 calc(16px + env(safe-area-inset-bottom));color:var(--muted);font-size:13px;text-align:center}.tfoot a{color:var(--muted)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}@media(max-width:600px){.tiles{grid-template-columns:repeat(2,1fr)}}
+.ty{display:grid;gap:6px;padding:10px 0;border-top:1px solid var(--line)}.bar i.in{background:var(--ok)}
+.phs{display:flex;gap:8px;flex-wrap:wrap}.ph{position:relative;width:104px;aspect-ratio:16/10}.ph img{width:100%;height:100%;object-fit:cover;border-radius:8px;border:1px solid var(--line);display:block}.ph button{position:absolute;top:4px;right:4px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(0,0,0,.75);color:#fff;cursor:pointer}
 .tile{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px}
 .tile b{display:block;font:700 26px var(--display);font-variant-numeric:tabular-nums}.tile span{font-size:12.5px;color:var(--muted)}
 .bar{height:8px;background:#0e0d0b;border-radius:99px;overflow:hidden;border:1px solid var(--line)}.bar i{display:block;height:100%;background:var(--gold)}
@@ -56,8 +60,9 @@ td.n{font-variant-numeric:tabular-nums}tr.off td{opacity:.5}
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap"><img src="assets/logo.png" alt=""><div class="grow"><b>Events</b><span>Egyptians United in USA</span></div><span class="small muted" id="who"></span><button class="link" id="out" hidden>Sign out</button></div></header>
+<header class="top"><div class="wrap"><a class="brandl" href="./" aria-label="Egyptians United in USA, home"><img src="assets/logo.png" alt=""><div><b>Events</b><span>Egyptians United in USA</span></div></a><span class="small muted" id="who"></span><button class="link" id="out" hidden>Sign out</button><nav class="tnav" aria-label="Site"><a href="./">Home</a><a href="events">Events</a><a href="news">News</a><a href="contact">Contact</a><a href="events-admin.html" class="adm" hidden>Events admin</a><a href="scan.html" class="adm" hidden>Scanner</a><a href="admin.html" class="adm" hidden>Members panel</a></nav></div></header>
 <main><div class="wrap stack" id="view"><p class="muted">Loading…</p></div></main>
+<footer class="tfoot"><div class="wrap">© 2026 Egyptians United in USA · <a href="./">Home</a> · <a href="events">Events</a> · <a href="membership">Membership</a> · <a href="contact">Contact</a></div></footer>
 <script>
 (function(){
 var KEY='egyus.admin.tok',ADM='admin-api/',API='events-api/',view=document.getElementById('view');
@@ -75,8 +80,8 @@ function hm(d){var h=d.getHours();return (h%12||12)+':'+pad(d.getMinutes())+' '+
 function utc(s){return new Date(String(s).replace(' ','T')+'Z')}
 function localDT(s){var p=String(s).match(/(\d+)-(\d+)-(\d+)[ T](\d+):(\d+)/);return p?new Date(+p[1],p[2]-1,+p[3],+p[4],+p[5]):new Date(NaN)}
 var LOGIN_MSG={wrong_details:'That email or password is not right.',locked:'Too many tries. Wait 15 minutes and try again.',too_short:'Use at least 10 characters.',wrong_current:'The temporary password is not right.',same_as_before:'Choose a password different from the temporary one.'};
-function signIn(msg){document.getElementById('out').hidden=true;document.getElementById('who').textContent='';
-  view.innerHTML='<form class="card stack" id="fIn" style="max-width:420px;margin:0 auto;width:100%"><h2>Sign in</h2><p class="small muted">'+esc(msg||'Use your Egyptians United in USA panel account.')+'</p><div class="field"><label for="inE">Email</label><input id="inE" type="email" autocomplete="username" inputmode="email" required></div><div class="field"><label for="inP">Password</label><input id="inP" type="password" autocomplete="current-password" required></div><div class="err" id="inErr"></div><button class="btn gold full" type="submit">Sign in</button></form>';
+function signIn(msg){document.getElementById('out').hidden=true;document.getElementById('who').textContent='';admLinks(false);
+  view.innerHTML='<form class="card stack" id="fIn" style="max-width:420px;margin:0 auto;width:100%"><h2>Sign in</h2><p class="small muted">'+esc(msg||'Use your Egyptians United in USA panel account.')+'</p><div class="field"><label for="inE">Email</label><input id="inE" type="email" autocomplete="username" inputmode="email" required></div><div class="field"><label for="inP">Password</label><input id="inP" type="password" autocomplete="current-password" required></div><div class="err" id="inErr"></div><button class="btn gold full" type="submit">Sign in</button><a href="./" class="small" style="text-align:center">← Back to the website</a></form>';
   document.getElementById('fIn').addEventListener('submit',function(e){e.preventDefault();var b=this.querySelector('button');b.disabled=true;var pw=document.getElementById('inP').value;
     fetch(ADM+'login.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:document.getElementById('inE').value.trim(),password:pw})}).then(function(r){return r.json()}).then(function(j){
       if(!j.ok){b.disabled=false;document.getElementById('inErr').textContent=LOGIN_MSG[j.error]||'Sign-in did not work. Please try again.';return}
@@ -84,12 +89,13 @@ function signIn(msg){document.getElementById('out').hidden=true;document.getElem
 function newPass(cur){view.innerHTML='<form class="card stack" id="fPw" style="max-width:420px;margin:0 auto;width:100%"><h2>Choose your password</h2><p class="small muted">Your temporary password works only once. Choose your own, at least 10 characters.</p><div class="field"><label for="pwN">New password</label><input id="pwN" type="password" autocomplete="new-password" minlength="10" required></div><div class="err" id="pwErr"></div><button class="btn gold full" type="submit">Save and continue</button></form>';
   document.getElementById('fPw').addEventListener('submit',function(e){e.preventDefault();call(ADM+'password.php',{current:cur,password:document.getElementById('pwN').value}).then(function(j){if(j.ok)start();else document.getElementById('pwErr').textContent=LOGIN_MSG[j.error]||'Could not save the password.'})})}
 document.getElementById('out').addEventListener('click',function(){var t=tok();fetch(ADM+'logout.php',{method:'POST',headers:{'Authorization':'Bearer '+t}}).catch(function(){});clearTok();signIn()});
-function signedIn(name,role){document.getElementById('who').textContent=name||'';document.getElementById('out').hidden=false}
+function admLinks(on){[].forEach.call(document.querySelectorAll('.tnav .adm'),function(a){a.hidden=!on})}
+function signedIn(name,role){document.getElementById('who').textContent=name||'';document.getElementById('out').hidden=false;admLinks(role!=='scanner')}
 
-var EVS=[],CAN=false,cur=null,tab='guests',G=null,q='',poll=null,draft=null;
+var EVS=[],CAN=false,cur=null,tab='guests',G=null,q='',poll=null,draft=null,PH=[];
 function start(){clearInterval(poll);call(API+'admin_events.php').then(function(j){
   if(j.error==='not_allowed'){document.getElementById('out').hidden=false;view.innerHTML='<div class="card stack"><h2>No access to events</h2><p class="muted">This account cannot open the events section. Scanner accounts use the <a href="scan.html">ticket scanner</a>.</p></div>';return}
-  signedIn(j.name,j.role);EVS=j.events||[];CAN=!!j.canManage;list()}).catch(function(){})}
+  signedIn(j.name,j.role);EVS=j.events||[];CAN=!!j.canManage;var want=+(new URLSearchParams(location.search).get('ev'))||0;if(EVS.some(function(e){return e.id===want}))open(want);else list()}).catch(function(){})}
 function evDate(s){var d=localDT(s);return dMDY(d)+' at '+hm(d)}
 function list(){cur=null;clearInterval(poll);
   var h='<div class="row"><h1 class="grow">Events</h1><a class="btn ghost sm" href="admin.html">Members panel</a><a class="btn ghost sm" href="scan.html">Scanner</a>'+(CAN?'<button class="btn gold sm" data-a="new">New event</button>':'')+'</div>';
@@ -100,13 +106,19 @@ function open(id){cur=EVS.filter(function(e){return e.id===id})[0];if(!cur)retur
 function loadG(quiet){if(!cur)return;var id=cur.id;call(API+'guests.php?event_id='+id).then(function(j){if(!cur||cur.id!==id||!j.ok)return;G=j;cur.booked=j.booked;cur.attended=j.attended;cur.remaining=j.remaining;
   if(quiet){tiles();if(tab==='guests')rows();else if(tab==='log')body()}else event()}).catch(function(){})}
 function tiles(){var t=document.getElementById('tiles');if(!t)return;var e=cur;
-  t.innerHTML='<div class="tile"><b>'+e.booked+'</b><span>Booked</span></div><div class="tile"><b style="color:var(--ok)">'+e.attended+'</b><span>Attended</span></div><div class="tile"><b class="gt">'+e.remaining+'</b><span>Remaining</span></div>'}
+  t.innerHTML='<div class="tile"><b>'+e.booked+'</b><span>Tickets booked</span></div><div class="tile"><b style="color:var(--ok)">'+e.attended+'</b><span>Checked in</span></div><div class="tile"><b style="color:var(--bad)">'+Math.max(0,e.booked-e.attended)+'</b><span>Not arrived yet</span></div><div class="tile"><b class="gt">'+e.remaining+'</b><span>Still available</span></div>';
+  var x=document.getElementById('extra');if(x){var bk={},last='';if(G)G.guests.forEach(function(g){if(g.status==='confirmed'){bk[g.email+'|'+g.booked_at]=1;if(g.booked_at>last)last=g.booked_at}});var nb=Object.keys(bk).length;
+    x.innerHTML=(G?nb+' booking'+(nb===1?'':'s')+(last?' · last booking '+stamp(last):'')+'<br>':'')+'Guests '+(e.show_counts!==false?'can see':'cannot see')+' how many tickets are left'+(CAN?' · change it in Edit event':'')}
+  var y=document.getElementById('types');if(!y)return;
+  y.innerHTML=e.types.map(function(t){var b=t.booked,inn=0;if(G){b=0;G.guests.forEach(function(g){if(g.type===t.name&&g.status==='confirmed'){b++;if(g.used_at)inn++}})}
+    return '<div class="ty"><div class="row small"><b class="grow">'+esc(t.name)+'</b><span class="muted" style="font-variant-numeric:tabular-nums">'+b+' of '+t.qty+' booked</span></div><div class="bar"><i class="in" style="width:'+(b?Math.round(inn/b*100):0)+'%"></i></div><div class="row small" style="font-variant-numeric:tabular-nums"><span style="color:var(--ok)">'+inn+' checked in</span><span class="muted">·</span><span style="color:var(--bad)">'+(b-inn)+' not arrived yet</span></div></div>'}).join('')}
 function event(){var e=cur;
   var h='<div class="row"><button class="link" data-a="list">← All events</button><span class="grow"></span><span class="pill '+(e.published?'ok':'bad')+'">'+(e.published?'Published':'Draft')+'</span>'+(CAN?'<button class="btn ghost sm" data-a="pub">'+(e.published?'Unpublish':'Publish')+'</button>':'')+'</div>'+
    '<div><h1>'+esc(e.title_en)+'</h1><p class="small muted">'+evDate(e.starts_at)+' · '+esc(e.venue)+(e.published?' · <a href="events.html?e='+encodeURIComponent(e.slug)+'" target="_blank" rel="noopener">Open booking page</a>':'')+'</p></div>'+
+   '<div class="row"><a class="btn gold" href="scan.html?ev='+e.id+'">Scan tickets for this event</a><span class="small muted">Opens the camera scanner on this device.</span></div>'+
    '<div class="tiles" id="tiles"></div>'+
    '<div class="card stack" style="gap:10px"><div class="row small"><span class="grow muted">Capacity '+e.capacity+' · up to '+e.max_per_booking+' tickets per person</span><span class="muted">'+(e.capacity?Math.round(e.booked/e.capacity*100):0)+'% booked</span></div><div class="bar"><i style="width:'+(e.capacity?Math.min(100,e.booked/e.capacity*100):0)+'%"></i></div>'+
-     e.types.map(function(t){return '<div class="row small"><span class="grow">'+esc(t.name)+' <span class="muted">· Free</span></span><span class="muted" style="font-variant-numeric:tabular-nums">'+t.booked+' of '+t.qty+'</span></div>'}).join('')+'</div>'+
+     '<div id="types"></div><div class="small muted" id="extra" style="border-top:1px solid var(--line);padding-top:10px"></div></div>'+
    '<div class="sub">'+[['guests','Guest list'],['log','Scan log']].concat(CAN?[['edit','Edit event']]:[]).map(function(x){return '<button class="'+(tab===x[0]?'on':'')+'" data-a="tab" data-id="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div><div id="body" class="stack"></div>';
   view.innerHTML=h;tiles();body()}
 function stamp(s){if(!s)return '';var d=utc(s);return dMDY(d)+' '+hm(d)}
@@ -120,27 +132,32 @@ function rows(){var r=document.getElementById('rows');if(!r||!G)return;var s=q.t
   r.innerHTML=a.length?a.map(function(g){var off=g.status!=='confirmed';return '<tr class="'+(off?'off':'')+'"><td><b>'+esc(g.name)+'</b>'+(g.of>1?' <span class="muted">'+g.seq+'/'+g.of+'</span>':'')+'</td><td>'+(off?'<span class="pill bad">Cancelled</span>':g.used_at?'<span class="pill ok">In '+hm(utc(g.used_at))+'</span>':'<span class="pill">Booked</span>')+'</td><td class="n">'+esc(g.code)+'</td><td>'+esc(g.type)+'</td><td>'+esc(g.email)+'</td><td class="n">'+esc(g.phone)+'</td><td class="n">'+stamp(g.booked_at)+'</td>'+
     (CAN?'<td>'+(off?'<button class="btn ghost sm" data-a="g" data-do="restore" data-id="'+g.id+'">Restore</button>':(g.used_at?'':'<button class="btn ghost sm" data-a="g" data-do="checkin" data-id="'+g.id+'">Check in</button> ')+'<button class="btn ghost sm" data-a="g" data-do="resend" data-id="'+g.id+'">Resend email</button> <button class="btn ghost sm" data-a="g" data-do="cancel" data-id="'+g.id+'">Cancel</button>')+'</td>':'')+'</tr>'}).join(''):'<tr><td colspan="8" class="muted">'+(G.guests.length?'No guests match.':'No bookings yet.')+'</td></tr>'}
 function trow(t){return '<div class="trow" data-tid="'+(t.id||0)+'"><div class="field"><label>Ticket type</label><input class="tn" value="'+esc(t.name||'')+'" placeholder="General admission"></div><div class="field ar"><label>Name in Arabic</label><input class="ta" lang="ar" dir="rtl" value="'+esc(t.name_ar||'')+'"></div><div class="field"><label>How many</label><input class="tq" type="number" min="0" inputmode="numeric" value="'+(t.qty!=null?t.qty:'')+'"></div><button type="button" class="x" data-a="trm" aria-label="Remove ticket type"'+(t.booked?' disabled title="Has bookings"':'')+'>✕</button></div>'}
-function form(e){e=e||{types:[{name:'General admission',qty:100}],capacity:100,max_per_booking:10,starts_at:''};
+function phHtml(){return PH.map(function(p,i){return '<div class="ph"><img src="'+esc(p)+'" alt=""><button type="button" data-a="phrm" data-id="'+i+'" aria-label="Remove photo">✕</button></div>'}).join('')}
+function form(e){e=e||{types:[{name:'General admission',qty:100}],capacity:100,max_per_booking:10,show_counts:true,starts_at:''};PH=(e.photos||[]).slice();
   return '<form class="card stack" id="fEv"><h2>'+(e.id?'Edit event':'New event')+'</h2>'+
   '<div class="field"><label for="eEn">Title (English)</label><input id="eEn" value="'+esc(e.title_en||'')+'" required></div>'+
   '<div class="field"><label for="eAr">Title (Arabic)</label><input id="eAr" lang="ar" dir="rtl" value="'+esc(e.title_ar||'')+'"></div>'+
   '<div class="g2"><div class="field"><label for="eDt">Date and start time</label><input id="eDt" type="datetime-local" value="'+esc((e.starts_at||'').replace(' ','T'))+'" required></div><div class="field"><label for="eCap">Capacity (total guests)</label><input id="eCap" type="number" min="1" inputmode="numeric" value="'+esc(e.capacity||'')+'" required></div></div>'+
   '<div class="field"><label for="eMax">Most tickets one person can book (1 to 50)</label><input id="eMax" type="number" min="1" max="50" inputmode="numeric" value="'+esc(e.max_per_booking||10)+'" required></div>'+
+  '<label class="row" style="cursor:pointer"><input type="checkbox" id="eShow"'+(e.show_counts!==false?' checked':'')+' style="width:22px;height:22px;accent-color:var(--gold)"><span class="grow">Show guests how many tickets are left<br><span class="small muted">On: the event page shows the count, for example 34 of 200 tickets left. Off: it only says Tickets available or Fully booked.</span></span></label>'+
   '<div class="field"><label for="eVen">Venue</label><input id="eVen" value="'+esc(e.venue||'')+'"></div>'+
   '<div class="field"><label for="eAdr">Address</label><input id="eAdr" value="'+esc(e.address||'')+'" autocomplete="off"></div>'+
   '<div class="field"><label for="eDe">Description (English)</label><textarea id="eDe" rows="4">'+esc(e.descr||'')+'</textarea></div>'+
   '<div class="field"><label for="eDa">Description (Arabic)</label><textarea id="eDa" rows="4" lang="ar" dir="rtl">'+esc(e.descr_ar||'')+'</textarea></div>'+
   '<div class="field"><label for="eCov">Cover photo (JPEG, PNG or WebP, wide photos look best)</label><input id="eCov" type="file" accept="image/jpeg,image/png,image/webp"><input type="hidden" id="eCovP" value="'+esc(e.cover||'')+'"><div id="covBox">'+(e.cover?'<img class="covp" src="'+esc(e.cover)+'" alt="Current cover">':'')+'</div></div>'+
+  '<div class="field"><label for="ePh">Slideshow photos for the event page (optional, up to 12)</label><input id="ePh" type="file" accept="image/jpeg,image/png,image/webp" multiple><div class="phs" id="phBox">'+phHtml()+'</div><span class="small muted" id="phNote"></span></div>'+
   '<h3>Ticket types <span class="muted small">· all free for now</span></h3><div class="stack" id="tys" style="gap:10px">'+e.types.map(trow).join('')+'</div><button type="button" class="btn ghost sm" data-a="tadd" style="align-self:flex-start">Add a ticket type</button>'+
   '<div class="err" id="eErr"></div><div class="row"><button class="btn gold grow" type="submit">'+(e.id?'Save changes':'Save as draft')+'</button><button type="button" class="btn ghost" data-a="'+(e.id?'tabGuests':'list')+'">Cancel</button></div>'+
   (e.id?'':'<p class="small muted">A new event stays hidden from the website until you press Publish.</p>')+'</form>'}
 var EMSG={title:'Enter the English title.',date:'Choose the date and start time.',capacity:'Capacity must be at least 1.',max_per_booking:'Tickets per person must be between 1 and 50.',types:'Add at least one ticket type with a name.',cover:'The cover photo path is not valid.',capacity_below_booked:'Capacity cannot be lower than the tickets already booked.',too_big:'That photo is larger than 6 MB.',not_image:'That file is not a JPEG, PNG or WebP photo.'};
 function saveEv(f){var g=function(i){return document.getElementById(i).value.trim()},btn=f.querySelector('button[type=submit]'),err=document.getElementById('eErr');err.textContent='';
   var types=[].map.call(f.querySelectorAll('.trow'),function(r){return {id:+r.getAttribute('data-tid')||0,name:r.querySelector('.tn').value.trim(),name_ar:r.querySelector('.ta').value.trim(),qty:+r.querySelector('.tq').value||0}});
-  var ev={id:cur?cur.id:0,title_en:g('eEn'),title_ar:g('eAr'),starts_at:g('eDt'),capacity:+g('eCap')||0,max_per_booking:+g('eMax')||10,venue:g('eVen'),address:g('eAdr'),descr:g('eDe'),descr_ar:g('eDa'),cover:g('eCovP')};
+  var ev={id:cur?cur.id:0,title_en:g('eEn'),title_ar:g('eAr'),starts_at:g('eDt'),capacity:+g('eCap')||0,max_per_booking:+g('eMax')||10,show_counts:document.getElementById('eShow').checked,venue:g('eVen'),address:g('eAdr'),descr:g('eDe'),descr_ar:g('eDa'),cover:g('eCovP')};
   btn.disabled=true;var file=document.getElementById('eCov').files[0],up=Promise.resolve();
   if(file){var fd=new FormData();fd.append('file',file);up=call(API+'upload.php',fd).then(function(j){if(!j.ok)throw new Error(j.error||'upload');ev.cover=j.path})}
-  up.then(function(){return call(API+'admin_events.php',{do:'save',event:ev,types:types})}).then(function(j){btn.disabled=false;
+  var more=[].slice.call(document.getElementById('ePh').files||[]),photos=PH.slice();
+  more.forEach(function(f){up=up.then(function(){if(photos.length>=12)return;var fd=new FormData();fd.append('file',f);return call(API+'upload.php',fd).then(function(j){if(!j.ok)throw new Error(j.error||'upload');photos.push(j.path)})})});
+  up.then(function(){ev.photos=photos;return call(API+'admin_events.php',{do:'save',event:ev,types:types})}).then(function(j){btn.disabled=false;
     if(!j.ok){err.textContent=EMSG[j.error]||'Could not save. Please try again.';return}
     var i=-1;EVS.forEach(function(x,k){if(x.id===j.event.id)i=k});if(i>-1)EVS[i]=j.event;else EVS.unshift(j.event);toast(ev.id?'Saved':'Saved as draft. Press Publish to show it on the website.');open(j.event.id)})
    .catch(function(x){btn.disabled=false;if(x.message!=='sign_in')err.textContent=EMSG[x.message]||'Could not save. Please try again.'})}
@@ -152,6 +169,7 @@ document.addEventListener('click',function(ev){var b=ev.target.closest('[data-a]
   if(a==='list')list();else if(a==='open')open(+id);
   else if(a==='new'){cur=null;clearInterval(poll);view.innerHTML='<div class="row"><button class="link" data-a="list">← All events</button></div>'+form(null)}
   else if(a==='tab'){tab=id;event()}else if(a==='tabGuests'){tab='guests';event()}
+  else if(a==='phrm'){PH.splice(+id,1);document.getElementById('phBox').innerHTML=phHtml()}
   else if(a==='tadd'){document.getElementById('tys').insertAdjacentHTML('beforeend',trow({}))}
   else if(a==='trm'){var rs=document.querySelectorAll('.trow');if(rs.length>1)b.closest('.trow').remove();else toast('An event needs at least one ticket type')}
   else if(a==='pub'){var on=!cur.published,go=function(){call(API+'admin_events.php',{do:'publish',id:cur.id,on:on}).then(function(j){if(j.ok){cur.published=on;toast(on?'Published. It now shows on the website.':'Unpublished. Hidden from the website.');event()}})};
@@ -163,7 +181,8 @@ document.addEventListener('click',function(ev){var b=ev.target.closest('[data-a]
     if(what==='cancel')ask('Cancel this ticket? Its QR code will stop working at the door. You can restore it later.','Cancel ticket',run);else run()}});
 document.addEventListener('submit',function(ev){if(ev.target.id==='fEv'){ev.preventDefault();saveEv(ev.target)}});
 document.addEventListener('input',function(ev){if(ev.target.id==='gq'){q=ev.target.value;rows()}});
-document.addEventListener('change',function(ev){if(ev.target.id==='eCov'&&ev.target.files[0]){var u=URL.createObjectURL(ev.target.files[0]);document.getElementById('covBox').innerHTML='<img class="covp" src="'+u+'" alt="New cover preview">'}});
+document.addEventListener('change',function(ev){if(ev.target.id==='ePh'){var n=ev.target.files.length;document.getElementById('phNote').textContent=n?n+' new photo'+(n>1?'s':'')+' will be added when you save.':''}
+  if(ev.target.id==='eCov'&&ev.target.files[0]){var u=URL.createObjectURL(ev.target.files[0]);document.getElementById('covBox').innerHTML='<img class="covp" src="'+u+'" alt="New cover preview">'}});
 if(tok())start();else signIn();
 })();
 </script>

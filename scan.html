@@ -35,6 +35,8 @@ p{margin:0}a{color:var(--gold2)}button,input,select,textarea{font:inherit;color:
 .err{color:var(--bad);font-size:13.5px}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:480px){.g2{grid-template-columns:1fr}}
 .toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--gold);color:#16130a;padding:9px 16px;border-radius:99px;font-weight:600;font-size:13.5px;z-index:99;max-width:90vw;text-align:center}
+.tnav{display:flex;gap:6px 16px;flex-wrap:wrap;width:100%;font-size:13.5px;border-top:1px solid var(--line);padding-top:8px}.tnav a{color:var(--muted);text-decoration:none;padding:4px 0}.tnav a:hover{color:var(--gold2)}.brandl{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;flex:1;min-width:0}
+.tfoot{border-top:1px solid var(--line);padding:16px 0 calc(16px + env(safe-area-inset-bottom));color:var(--muted);font-size:13px;text-align:center}.tfoot a{color:var(--muted)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .cam{position:relative;border-radius:14px;overflow:hidden;background:#000;border:1px solid var(--line);aspect-ratio:1/1;max-height:62vh;width:100%}
 .cam video{width:100%;height:100%;object-fit:cover;display:block}
@@ -49,8 +51,9 @@ p{margin:0}a{color:var(--gold2)}button,input,select,textarea{font:inherit;color:
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap"><img src="assets/logo.png" alt=""><div class="grow"><b>Ticket scanner</b><span>Egyptians United in USA</span></div><span class="small muted" id="who"></span><button class="link" id="out" hidden>Sign out</button></div></header>
+<header class="top"><div class="wrap"><a class="brandl" href="./" aria-label="Egyptians United in USA, home"><img src="assets/logo.png" alt=""><div><b>Ticket scanner</b><span>Egyptians United in USA</span></div></a><span class="small muted" id="who"></span><button class="link" id="out" hidden>Sign out</button><nav class="tnav" aria-label="Site"><a href="./">Home</a><a href="events">Events</a><a href="news">News</a><a href="contact">Contact</a><a href="events-admin.html" class="adm" hidden>Events admin</a><a href="scan.html" class="adm" hidden>Scanner</a><a href="admin.html" class="adm" hidden>Members panel</a></nav></div></header>
 <main><div class="wrap stack" id="view"><p class="muted">Loading…</p></div></main>
+<footer class="tfoot"><div class="wrap">© 2026 Egyptians United in USA · <a href="./">Home</a> · <a href="events">Events</a> · <a href="membership">Membership</a> · <a href="contact">Contact</a></div></footer>
 <script src="assets/ev/jsqr.js"></script>
 <script>
 (function(){
@@ -69,8 +72,8 @@ function hm(d){var h=d.getHours();return (h%12||12)+':'+pad(d.getMinutes())+' '+
 function utc(s){return new Date(String(s).replace(' ','T')+'Z')}
 function localDT(s){var p=String(s).match(/(\d+)-(\d+)-(\d+)[ T](\d+):(\d+)/);return p?new Date(+p[1],p[2]-1,+p[3],+p[4],+p[5]):new Date(NaN)}
 var LOGIN_MSG={wrong_details:'That email or password is not right.',locked:'Too many tries. Wait 15 minutes and try again.',too_short:'Use at least 10 characters.',wrong_current:'The temporary password is not right.',same_as_before:'Choose a password different from the temporary one.'};
-function signIn(msg){document.getElementById('out').hidden=true;document.getElementById('who').textContent='';
-  view.innerHTML='<form class="card stack" id="fIn" style="max-width:420px;margin:0 auto;width:100%"><h2>Sign in</h2><p class="small muted">'+esc(msg||'Use your Egyptians United in USA panel account.')+'</p><div class="field"><label for="inE">Email</label><input id="inE" type="email" autocomplete="username" inputmode="email" required></div><div class="field"><label for="inP">Password</label><input id="inP" type="password" autocomplete="current-password" required></div><div class="err" id="inErr"></div><button class="btn gold full" type="submit">Sign in</button></form>';
+function signIn(msg){document.getElementById('out').hidden=true;document.getElementById('who').textContent='';admLinks(false);
+  view.innerHTML='<form class="card stack" id="fIn" style="max-width:420px;margin:0 auto;width:100%"><h2>Sign in</h2><p class="small muted">'+esc(msg||'Use your Egyptians United in USA panel account.')+'</p><div class="field"><label for="inE">Email</label><input id="inE" type="email" autocomplete="username" inputmode="email" required></div><div class="field"><label for="inP">Password</label><input id="inP" type="password" autocomplete="current-password" required></div><div class="err" id="inErr"></div><button class="btn gold full" type="submit">Sign in</button><a href="./" class="small" style="text-align:center">← Back to the website</a></form>';
   document.getElementById('fIn').addEventListener('submit',function(e){e.preventDefault();var b=this.querySelector('button');b.disabled=true;var pw=document.getElementById('inP').value;
     fetch(ADM+'login.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:document.getElementById('inE').value.trim(),password:pw})}).then(function(r){return r.json()}).then(function(j){
       if(!j.ok){b.disabled=false;document.getElementById('inErr').textContent=LOGIN_MSG[j.error]||'Sign-in did not work. Please try again.';return}
@@ -78,19 +81,21 @@ function signIn(msg){document.getElementById('out').hidden=true;document.getElem
 function newPass(cur){view.innerHTML='<form class="card stack" id="fPw" style="max-width:420px;margin:0 auto;width:100%"><h2>Choose your password</h2><p class="small muted">Your temporary password works only once. Choose your own, at least 10 characters.</p><div class="field"><label for="pwN">New password</label><input id="pwN" type="password" autocomplete="new-password" minlength="10" required></div><div class="err" id="pwErr"></div><button class="btn gold full" type="submit">Save and continue</button></form>';
   document.getElementById('fPw').addEventListener('submit',function(e){e.preventDefault();call(ADM+'password.php',{current:cur,password:document.getElementById('pwN').value}).then(function(j){if(j.ok)start();else document.getElementById('pwErr').textContent=LOGIN_MSG[j.error]||'Could not save the password.'})})}
 document.getElementById('out').addEventListener('click',function(){var t=tok();fetch(ADM+'logout.php',{method:'POST',headers:{'Authorization':'Bearer '+t}}).catch(function(){});clearTok();signIn()});
-function signedIn(name,role){document.getElementById('who').textContent=name||'';document.getElementById('out').hidden=false}
+function admLinks(on){[].forEach.call(document.querySelectorAll('.tnav .adm'),function(a){a.hidden=!on})}
+function signedIn(name,role){document.getElementById('who').textContent=name||'';document.getElementById('out').hidden=false;admLinks(role!=='scanner')}
 
-var EV=[],eid=0,stream=null,busy=false,last='',lastAt=0,timer=null,canvas=document.createElement('canvas'),ctx=canvas.getContext('2d',{willReadFrequently:true});
+var EV=[],ROLE='',eid=0,stream=null,busy=false,last='',lastAt=0,timer=null,canvas=document.createElement('canvas'),ctx=canvas.getContext('2d',{willReadFrequently:true});
 function start(){call(API+'scan.php').then(function(j){
   if(j.error==='not_allowed'){view.innerHTML='<div class="card stack"><h2>No scanner access</h2><p class="muted">This account cannot scan tickets. Ask the panel owner for a Scanner account.</p></div>';document.getElementById('out').hidden=false;return}
-  signedIn(j.name,j.role);EV=j.events||[];
+  signedIn(j.name,j.role);ROLE=j.role;EV=j.events||[];
   if(!EV.length){view.innerHTML='<div class="card"><h2>No events to scan</h2><p class="muted">There is no published event right now.</p></div>';return}
   var saved=0;try{saved=+sessionStorage.getItem('egyus.scan.ev')||0}catch(e){}
+  var want=+(new URLSearchParams(location.search).get('ev'))||0;if(EV.some(function(e){return e.id===want}))saved=want;
   var now=Date.now(),best=EV[0];EV.forEach(function(e){if(Math.abs(localDT(e.starts_at)-now)<Math.abs(localDT(best.starts_at)-now))best=e});
   eid=EV.some(function(e){return e.id===saved})?saved:best.id;draw()}).catch(function(){})}
 function cur(){return EV.filter(function(e){return e.id===eid})[0]}
 function draw(){var e=cur();
-  view.innerHTML='<div class="row"><div class="field grow"><label for="sEv">Scanning for</label><select id="sEv">'+EV.map(function(x){return '<option value="'+x.id+'"'+(x.id===eid?' selected':'')+'>'+esc(x.title)+' · '+dMDY(localDT(x.starts_at))+'</option>'}).join('')+'</select></div><div style="text-align:right"><div class="count" id="cnt">'+e.attended+' / '+e.booked+'</div><div class="small muted">checked in</div></div></div>'+
+  view.innerHTML=(ROLE!=='scanner'?'<a class="btn ghost sm" style="align-self:flex-start" href="events-admin.html?ev='+eid+'">← Back to the event dashboard</a>':'<a class="btn ghost sm" style="align-self:flex-start" href="./">← Back to the website</a>')+'<div class="row"><div class="field grow"><label for="sEv">Scanning for</label><select id="sEv">'+EV.map(function(x){return '<option value="'+x.id+'"'+(x.id===eid?' selected':'')+'>'+esc(x.title)+' · '+dMDY(localDT(x.starts_at))+'</option>'}).join('')+'</select></div><div style="text-align:right"><div class="count" id="cnt">'+e.attended+' / '+e.booked+'</div><div class="small muted">checked in</div></div></div>'+
    '<div class="cam"><video id="vid" playsinline muted></video><div class="aim" id="aim" hidden></div><div class="msg" id="camMsg"><div class="stack" style="align-items:center"><p>The camera reads the QR code on the guest&#39;s ticket.</p><button class="btn gold" id="camOn" type="button">Start camera</button></div></div></div>'+
    '<form class="card stack" id="fMan"><h3>Camera will not read it? Type the ticket code</h3><div class="row"><input class="inp grow" id="mCode" placeholder="EGY-XXXX-XXXX" autocapitalize="characters" autocomplete="off" style="flex:1"><button class="btn ghost" type="submit">Check</button></div></form>';
   document.getElementById('sEv').addEventListener('change',function(){eid=+this.value;try{sessionStorage.setItem('egyus.scan.ev',eid)}catch(e){}stop();draw()});
