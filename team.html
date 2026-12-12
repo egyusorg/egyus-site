@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
-<head>
-<meta charset="utf-8">
+<head><meta charset="utf-8">
+
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="favicon.ico?v=2" sizes="any">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
@@ -342,6 +342,7 @@ html[lang="ar"] .spanel .cnt{letter-spacing:0}
 </footer>
 
 <script src="news-data.js"></script>
+<script src="assets/feed/team.js"></script>
 
 <script>
 (function(){
@@ -420,8 +421,23 @@ html[lang="ar"] .spanel .cnt{letter-spacing:0}
     ['Ahmed Abdallah Abdelhamid',DR,'','Pennsylvania',''],['Akram Abdelmaseeh',SR,'','Georgia',''],['Dina Gerges',SR,'','Seattle, Washington',''],
     ['Magdy Saadallah','General Coordinator, East Coast Media Committee','','',''],['Mira Victor','Media Communications Advisor','','','']];
   NEWM.forEach(function(m){TEAM.push(m)});
+  /* the list kept in the admin panel (Our Team) replaces the built-in one; the built-in list stays as a fallback.
+     The first three executive names and the order of the lower executive row keep today's look. */
+  var FEEDED=false;
+  (function(){var F=window.EGY_FEED&&window.EGY_FEED.team;if(!F||!F.members||!F.members.length)return;
+    var all=F.members.slice().sort(function(a,b){return (a.order||0)-(b.order||0)});
+    var LEG=EXEC.slice(),lp=function(n){var k=LEG.indexOf(n);return k<0?99:k};
+    var exn=all.filter(function(m){return m.section==='exec'}).map(function(m){return m.name});
+    var exs=exn.map(function(n,i){return [n,i]}).sort(function(a,b){return lp(a[0])-lp(b[0])||a[1]-b[1]}).map(function(x){return x[0]});
+    var top=exs.slice(0,3),head=[],tail=[];
+    top.forEach(function(n){all.forEach(function(m){if(m.name===n)head.push(m)})});
+    all.forEach(function(m){if(top.indexOf(m.name)<0)tail.push(m)});
+    TEAM.length=0;
+    head.concat(tail).forEach(function(m){TEAM.push([m.name||'',m.role||'',m.group||'',m.city||'',m.bio||'',m.photo||'',0,m.state||'',m.section||'',m.sectionLabel||''])});
+    if(F.ar)Object.keys(F.ar).forEach(function(k){AR[k]=F.ar[k]});
+    EXEC=exs;FEEDED=true})();
   var ARG={'Executive Leadership':'القيادة التنفيذية','State Representatives':'ممثلو الولايات','Committees & Advisors':'اللجان والمستشارون'};Object.keys(ARG).forEach(function(k){AR[k]=ARG[k]});
-  TEAM.forEach(function(m,i){m[5]=HAVE.indexOf(pkey(m[0]))>-1?'assets/team/'+pkey(m[0])+'.jpg?v=1211':'';m[6]=i;
+  TEAM.forEach(function(m,i){if(FEEDED){m[6]=i;return}m[5]=HAVE.indexOf(pkey(m[0]))>-1?'assets/team/'+pkey(m[0])+'.jpg?v=1211':'';m[6]=i;
     var p=m[3].split(',').pop().trim();m[7]=SN[p]||'';
     m[8]=EXEC.indexOf(m[0])>-1?'exec':/Representative/.test(m[1])?'rep':/Committee|Advisor/.test(m[1])?'comm':'board';
     m[9]=m[8]==='exec'?'Executive Leadership':m[8]==='rep'?'State Representatives':m[8]==='comm'?'Committees & Advisors':m[2]});
