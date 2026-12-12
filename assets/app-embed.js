@@ -16,7 +16,9 @@
   st.textContent =
     'html.in-app header.top,html.in-app footer.foot,html.in-app footer.tfoot,html.in-app #egyIntro,html.in-app .skip-link{display:none!important}' +
     'html.in-app body{padding-top:0!important}' +
-    'html.in-app main{padding-top:14px}';
+    'html.in-app main{padding-top:14px}' +
+    /* bars that stick under the website header stick to the very top here, since that header is hidden */
+    'html.in-app .stabs{top:0!important}';
   (document.head || de).appendChild(st);
   function ready() { try { window.parent.postMessage({ egy: 'ready', path: location.pathname, title: document.title }, '*'); } catch (e) {} }
   window.addEventListener('message', function (e) {
