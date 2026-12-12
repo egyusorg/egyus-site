@@ -385,6 +385,63 @@ img[src$="iftar-pair.jpg"]{object-position:50% 9%!important}
 @media (max-width:900px){.ngrid{grid-template-columns:1fr}.nfeat{min-height:320px}.nit{grid-template-columns:62px minmax(0,1fr);gap:14px;padding:14px}.nit .d{font-size:22px;padding-inline-end:12px}}
 </style>
 <div class="sep" aria-hidden="true"><svg viewBox="0 0 240 60" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="120" cy="30" r="11" fill="currentColor" stroke="none"/><path d="M106 27C82 12 46 8 8 14M106 32C80 24 50 22 20 26M106 37C84 36 62 38 40 42"/><path d="M134 27C158 12 194 8 232 14M134 32C160 24 190 22 220 26M134 37C156 36 178 38 200 42"/></svg></div>
+<style>
+.evsec{padding:var(--gap) 0;position:relative}
+.evsec .head{text-align:center;margin-bottom:40px}.evsec .head .eyebrow{margin-inline:auto}
+.evsec .head p{color:var(--muted);margin:16px auto 0;max-width:42em}
+.evgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;max-width:1080px;margin-inline:auto}
+.evgrid.one{grid-template-columns:minmax(0,760px);justify-content:center}
+.evc{display:flex;flex-direction:column;background:var(--panel);border:1px solid rgba(212,164,55,.28);border-radius:16px;overflow:hidden;text-decoration:none;color:var(--text);transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease}
+.evc:hover{transform:translateY(-6px);border-color:var(--gold);box-shadow:0 24px 50px -24px rgba(212,164,55,.55)}
+.evc .im{position:relative;aspect-ratio:16/9;background:#0b0a07 center/cover no-repeat}
+.evc .im::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(6,6,6,.85))}
+.evc .dt{position:absolute;z-index:2;inset-block-start:14px;inset-inline-start:14px;background:var(--gold);color:#16130A;border-radius:10px;padding:8px 12px;text-align:center;font:800 22px/1 var(--display)}
+.evc .dt small{display:block;margin-top:4px;font:700 11px/1 var(--body);letter-spacing:.1em;text-transform:uppercase}
+.evc .bd{padding:20px 22px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.evc h3{font:700 20px/1.3 var(--display);margin:0}
+.evc .mt{color:var(--muted);font-size:14.5px}
+.evc .ft{margin-top:auto;padding-top:12px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.evc .left{font-size:13px;color:var(--gold-2)}
+.evc .go{font:700 14px/1 var(--body);color:var(--gold)}.evc .go::after{content:" \2192"}html[dir="rtl"] .evc .go::after{content:" \2190"}
+.evempty{max-width:760px;margin:0 auto;text-align:center;border:1px dashed rgba(212,164,55,.45);border-radius:16px;padding:36px 24px;color:var(--muted)}
+.evempty b{display:block;font:700 22px/1.3 var(--display);color:var(--text);margin-bottom:8px}
+.evmore{text-align:center;margin-top:34px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+</style>
+<section class="evsec" id="events" aria-labelledby="evh">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow rv" data-ar="الفعاليات">Events</div>
+      <h2 class="h2 rv" id="evh" data-ar-html="انضم إلى <span class='gold'>فعالياتنا.</span>">Join our <span class="gold">events.</span></h2>
+      <p class="rv" data-ar="احجز مقعدك في لقاءاتنا القادمة، والتقِ بأبناء الجالية، واحصل على تذكرتك بالبريد الإلكتروني.">Reserve your seat at our upcoming gatherings, meet the community, and get your ticket by email.</p>
+    </div>
+    <div class="evgrid" id="evHome" aria-live="polite"></div>
+    <div class="evmore rv"><a class="btn btn-gold" href="events" data-ar="كل الفعاليات">All events</a><a class="btn btn-line" href="membership" data-ar="انضم إلينا">Become a member</a></div>
+  </div>
+</section>
+<script>
+(function(){
+  var box=document.getElementById('evHome');if(!box)return;var DATA=null;
+  function ar(){return document.documentElement.lang==='ar'}
+  function T(a,b){return ar()?b:a}
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function dt(s){var m=/^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})/.exec(s||'');return m?new Date(+m[1],m[2]-1,+m[3],+m[4],+m[5]):new Date(NaN)}
+  function draw(){
+    if(!DATA)return;var loc=ar()?'ar-EG':'en-US';
+    var now=Date.now(),list=DATA.filter(function(e){var d=dt(e.starts_at);return isNaN(d)||d.getTime()>=now-864e5}).slice(0,3);
+    if(!list.length){box.className='evgrid one';box.innerHTML='<div class="evempty"><b>'+T('New events are on the way','فعاليات جديدة قريبًا')+'</b>'+T('Join as a member to hear about our next gathering first.','انضم كعضو لتكون أول من يعلم بفعاليتنا القادمة.')+'</div>';return}
+    box.className='evgrid'+(list.length===1?' one':'');
+    box.innerHTML=list.map(function(e){
+      var d=dt(e.starts_at),ok=!isNaN(d),cv=e.cover?' style="background-image:url(\''+esc(e.cover)+'\')"':'';
+      var day=ok?d.getDate():'',mon=ok?d.toLocaleDateString(loc,{month:'short'}):'';
+      var when=ok?d.toLocaleDateString(loc,{weekday:'long',month:'long',day:'numeric'})+' \u00b7 '+d.toLocaleTimeString(loc,{hour:'numeric',minute:'2-digit'}):'';
+      var left=(e.show_counts&&typeof e.left==='number')?(e.left>0?e.left+' '+T('seats left','مقعدًا متبقيًا'):T('Sold out','اكتملت المقاعد')):'';
+      return '<a class="evc rv in" href="events.html?e='+encodeURIComponent(e.slug)+'"><div class="im"'+cv+'>'+(ok?'<div class="dt">'+day+'<small>'+esc(mon)+'</small></div>':'')+'</div><div class="bd"><h3>'+esc(T(e.title.en,e.title.ar||e.title.en))+'</h3><div class="mt">'+esc(when)+(e.venue?'<br>'+esc(e.venue):'')+'</div><div class="ft"><span class="left">'+esc(left)+'</span><span class="go">'+T('Get tickets','احجز تذكرتك')+'</span></div></div></a>';
+    }).join('');
+  }
+  new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  fetch('events-api/events.php',{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){DATA=(j&&j.ok&&j.events)||[];draw()}).catch(function(){DATA=[];draw()});
+})();
+</script>
 <section class="news" id="news" aria-labelledby="nh">
   <div class="wrap">
     <div class="head">
