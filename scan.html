@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>/* shown inside the member panel: drop this page's own header and footer */if(window.self!==window.top)document.documentElement.className='embed'</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="favicon.ico?v=2" sizes="any">
@@ -35,6 +36,7 @@ p{margin:0}a{color:var(--gold2)}button,input,select,textarea{font:inherit;color:
 .err{color:var(--bad);font-size:13.5px}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:480px){.g2{grid-template-columns:1fr}}
 .toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--gold);color:#16130a;padding:9px 16px;border-radius:99px;font-weight:600;font-size:13.5px;z-index:99;max-width:90vw;text-align:center}
+html.embed .top,html.embed .tfoot,html.embed .noembed{display:none}html.embed,html.embed body{background:transparent}html.embed main{padding:0 0 24px}html.embed .wrap{padding:0;max-width:none}html.embed .res{position:absolute;inset:0 0 auto 0;min-height:440px;border-radius:14px}
 .tnav{display:flex;gap:6px 16px;flex-wrap:wrap;width:100%;font-size:13.5px;border-top:1px solid var(--line);padding-top:8px}.tnav a{color:var(--muted);text-decoration:none;padding:4px 0}.tnav a:hover{color:var(--gold2)}.brandl{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;flex:1;min-width:0}
 .tfoot{border-top:1px solid var(--line);padding:16px 0 calc(16px + env(safe-area-inset-bottom));color:var(--muted);font-size:13px;text-align:center}.tfoot a{color:var(--muted)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -62,7 +64,7 @@ function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){retur
 function tok(){try{var v=JSON.parse(localStorage.getItem(KEY)||'null');return v&&v.t?v.t:''}catch(e){return ''}}
 function setTok(t,n){try{localStorage.setItem(KEY,JSON.stringify({t:t,n:n}))}catch(e){}}
 function clearTok(){try{localStorage.removeItem(KEY)}catch(e){}}
-function toast(m){var d=document.createElement('div');d.className='toast';d.textContent=m;document.body.appendChild(d);setTimeout(function(){d.remove()},2600)}
+function toast(m){var doc=document;try{if(window.frameElement)doc=parent.document}catch(e){}var d=doc.createElement('div');d.className='toast';d.textContent=m;d.style.cssText='position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#D4A437;color:#16130a;padding:9px 16px;border-radius:99px;font:600 13.5px system-ui,sans-serif;z-index:9999;max-width:90vw;text-align:center';doc.body.appendChild(d);setTimeout(function(){d.remove()},2600)}
 function call(url,body,raw){var o={headers:{'Authorization':'Bearer '+tok()},cache:'no-store'};
   if(body instanceof FormData){o.method='POST';o.body=body}else if(body){o.method='POST';o.headers['Content-Type']='application/json';o.body=JSON.stringify(body)}
   return fetch(url,o).then(function(r){if(r.status===401){clearTok();signIn();throw new Error('sign_in')}if(raw)return r;return r.json().then(function(j){j._status=r.status;return j})})}
@@ -129,10 +131,11 @@ function show(ok,big,name,det){try{if(navigator.vibrate)navigator.vibrate(ok?80:
   var d=document.createElement('div');d.className='res '+(ok?'ok':'bad');d.setAttribute('role','alert');
   d.innerHTML='<div class="ico">'+(ok?'✓':'✕')+'</div><div class="big">'+esc(big)+'</div><div class="name">'+esc(name)+'</div><div class="det">'+esc(det)+'</div><button class="btn" type="button">Scan next ticket</button>';
   function close(){clearTimeout(timer);d.remove();busy=false;lastAt=Date.now();var m=document.getElementById('mCode');if(m)m.value=''}
-  d.querySelector('button').addEventListener('click',close);document.body.appendChild(d);if(ok)timer=setTimeout(close,2500)}
+  d.querySelector('button').addEventListener('click',close);document.body.appendChild(d);try{if(window.frameElement)d.scrollIntoView({block:'center'})}catch(e){}if(ok)timer=setTimeout(close,2500)}
 document.addEventListener('visibilitychange',function(){if(document.hidden)stop();else if(tok()&&eid&&document.getElementById('vid')&&!stream)draw()});
 if(tok())start();else signIn('Sign in with your Scanner account.');
 })();
 </script>
+<script>(function(){var f=null;try{f=window.frameElement}catch(e){}if(!f)return;function fit(){f.style.height=Math.max(520,Math.ceil(document.body.getBoundingClientRect().height)+8)+'px'}if(window.ResizeObserver)new ResizeObserver(fit).observe(document.body);else setInterval(fit,700);fit()})();</script>
 </body>
 </html>
