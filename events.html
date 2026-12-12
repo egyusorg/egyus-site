@@ -7,17 +7,17 @@
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
 <title>Events | Egyptians United in USA</title>
-<meta name="description" content="Upcoming events from Egyptians United in USA. Book your free ticket online and receive a QR code by email.">
+<meta name="description" content="Upcoming events from Egyptians United in USA. Book your ticket online and receive a QR code by email.">
 <link rel="canonical" href="https://egyus.org/events">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Egyptians United in USA">
 <meta property="og:title" content="Events | Egyptians United in USA">
-<meta property="og:description" content="Upcoming events from Egyptians United in USA. Book your free ticket online and receive a QR code by email.">
+<meta property="og:description" content="Upcoming events from Egyptians United in USA. Book your ticket online and receive a QR code by email.">
 <meta property="og:url" content="https://egyus.org/events">
 <meta property="og:image" content="https://egyus.org/assets/share-default.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Events | Egyptians United in USA">
-<meta name="twitter:description" content="Upcoming events from Egyptians United in USA. Book your free ticket online and receive a QR code by email.">
+<meta name="twitter:description" content="Upcoming events from Egyptians United in USA. Book your ticket online and receive a QR code by email.">
 <meta name="twitter:image" content="https://egyus.org/assets/share-default.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -114,7 +114,20 @@ html[dir="rtl"] #bar{transform-origin:100% 50%}
 .thero{position:relative;padding:150px 0 calc(var(--gap)*.7);text-align:center;overflow:hidden;isolation:isolate}
 .thero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 55% at 50% 0,rgba(212,164,55,.2),transparent 70%)}
 .thero .rays{position:absolute;left:50%;top:-340px;width:1100px;height:1100px;margin-left:-550px;z-index:-1;opacity:.5;background:repeating-conic-gradient(from 0deg,rgba(212,164,55,.14) 0 2deg,transparent 2deg 12deg);-webkit-mask-image:radial-gradient(circle,#000 0,transparent 62%);mask-image:radial-gradient(circle,#000 0,transparent 62%);animation:spin 160s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
+.thero::before{background:none}
+.thero div.rays{position:static;display:block;width:min(560px,100% - 40px);height:auto;margin:0 auto 22px;opacity:.85;background:none}
+.thero div.rays svg{display:block;width:100%;height:auto;animation:evfloat 9s ease-in-out 3.4s infinite}
+.thero div.rays svg path{stroke-dasharray:1;animation:evdraw 3.2s cubic-bezier(.6,0,.2,1) both}
+.thero div.rays svg circle{transform-box:fill-box;transform-origin:center;animation:evsun 1.2s 1.8s ease both,evglow 5s 3.4s ease-in-out infinite}
+.thero .wrap>*{animation:evrise .9s cubic-bezier(.16,.84,.2,1) both}
+.thero .wrap>.eyebrow{animation-delay:.5s}.thero .wrap>h1{animation-delay:.7s}.thero .wrap>p{animation-delay:.9s}
+@keyframes evdraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes evsun{from{opacity:0;transform:scale(.4)}}
+@keyframes evglow{50%{opacity:.5}}
+@keyframes evfloat{50%{transform:translateY(-6px)}}
+@keyframes evrise{from{opacity:0;transform:translateY(26px)}}
+@media (prefers-reduced-motion:reduce){.thero div.rays svg,.thero div.rays svg path,.thero div.rays svg circle,.thero .wrap>*{animation:none}}
+.thero .rays{left:0;right:0;top:auto;bottom:0;width:auto;height:110px;margin:0;opacity:.22;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 120' fill='none' stroke='%23D4A437' stroke-width='1.5'%3E%3Cpath d='M0 119h640M150 119l110-100 110 100M260 19v100M330 119l90-78 90 78M420 41v78M60 119l60-50 60 50'/%3E%3C/svg%3E") center bottom/auto 100% no-repeat;-webkit-mask-image:none;mask-image:none;animation:none}
 .thero .eyebrow{margin-inline:auto}.thero h1{font-size:clamp(30px,4.8vw,60px);margin:20px auto 16px;max-width:16em}
 .thero p{color:#DDD5C3;max-width:42em;margin:0 auto;font-size:clamp(16px,1.3vw,18px)}
 .tsec{padding:var(--gap) 0}.tsec .head{text-align:center;margin-bottom:44px}.tsec .head .eyebrow{margin-inline:auto}.tsec .head p{color:var(--muted);max-width:42em;margin:16px auto 0}
@@ -142,8 +155,29 @@ html[dir="rtl"] #bar{transform-origin:100% 50%}
 @media (prefers-reduced-motion:reduce){.cc .ic::after{animation:none}}
 </style>
 <main id="home">
-<section class="thero" aria-labelledby="th"><div class="rays" aria-hidden="true"></div><div class="wrap">
-  <div class="eyebrow" data-ar="الفعاليات">Events</div><h1 id="th" data-ar-html="انضم إلينا في <span class='gold'>فعاليتنا القادمة.</span>">Join us at our <span class="gold">next event.</span></h1><p data-ar="احجز تذكرتك المجانية واستلم رمز الدخول على بريدك الإلكتروني.">Book your free ticket and receive your entry code by email.</p></div></section>
+<section class="thero" aria-labelledby="th"><div class="rays" aria-hidden="true"></div><script>
+(function(){var el=document.currentScript.previousElementSibling;
+  function palm(x,y){var m='M'+x+' '+y;return m+'q-22-14-36 2'+m+'q-10-24-32-18'+m+'q22-14 36 2'+m+'q10-24 32-18'+m+'q0-20-4-30'}
+  function p(d){return '<path pathLength="1" d="'+d+'"/>'}
+  function sun(x,y,r){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'"/>'}
+  var A=[
+   /* Pyramids of Giza */
+   p('M20 190H620M220 190L340 50L460 190M340 50L380 190M430 155L490 85L580 190M490 85L520 190M90 190L150 120L210 190M150 120L170 190M520 40q8-8 16 0q8-8 16 0M560 62q6-6 12 0q6-6 12 0')+sun(130,55,22),
+   /* Temple gate, obelisk and columns */
+   p('M20 190H620M150 190L156 62L163 46L170 62L176 190M156 62H170M230 190L242 80H318L322 190M358 190L362 80H438L450 190M322 190V120H358V190M238 80V72H322V80M358 80V72H442V80M484 190V112M496 190V112M480 112H500L497 104H483ZM524 190V112M536 190V112M520 112H540L537 104H523ZM564 190V112M576 190V112M560 112H580L577 104H563ZM476 104H584M476 104V94H584V104M80 190Q84 150 78 118'+palm(78,118))+sun(560,48,18),
+   /* Cairo Tower and the city on the Nile */
+   p('M20 190H620M312 190L314 70M328 190L326 70M314 70L304 52H336L326 70M306 52V40H334V52M320 40V14M313 160L327 140M327 160L313 140M313 130L327 110M327 130L313 110M314 100L326 82M326 100L314 82M60 190V130H100V190M100 130V110H140V190M150 190V140H200V190M210 190V135H270V190M282 190V105H298V190M360 190V120H400V190M410 190V100H450V190M450 150H500V190M510 190V125H560V190M80 196q10-5 20 0t20 0M440 196q10-5 20 0t20 0t20 0')+sun(540,50,18),
+   /* Ancient Lighthouse of Alexandria */
+   p('M20 190H620M270 190L280 110H360L370 190M274 110H366M296 110L302 62H338L344 110M298 62H342M310 62V40H330V62M306 40H334M320 40V24M312 190V166a8 8 0 0 1 16 0V190M320 140v-12M320 92v-10M332 28L400 16M332 34L400 42M308 28L240 16M308 34L240 42M460 180H530L520 190H470ZM495 180V140M499 176V146L528 176ZM40 196q10-5 20 0t20 0M560 196q10-5 20 0t20 0M150 60q7-7 14 0q7-7 14 0')+sun(540,50,18),
+   /* Sailboat on the Nile */
+   p('M20 180H620M236 166H412L392 184H262ZM320 166V40M326 150V46L402 150ZM314 150V74L258 150ZM110 180Q116 140 108 104'+palm(108,104)+'M158 180Q152 152 160 128'+palm(160,128)+'M470 180L520 120L570 180M520 120L536 180M60 192q10-5 20 0t20 0M250 196q10-5 20 0t20 0M440 194q10-5 20 0t20 0t20 0')+sun(450,60,20)
+  ];
+  var n=A.length,i=Math.floor(Math.random()*n);
+  try{var l=localStorage.getItem('egy-ev-art');if(l!==null&&l!=='')i=(+l+1)%n;if(!(i>=0))i=0;localStorage.setItem('egy-ev-art',i)}catch(e){}
+  el.innerHTML='<svg viewBox="0 0 640 200" fill="none" stroke="#D4A437" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+A[i]+'</svg>';
+})();
+</script><div class="wrap">
+  <div class="eyebrow" data-ar="الفعاليات">Events</div><h1 id="th" data-ar-html="انضم إلينا في <span class='gold'>فعاليتنا القادمة.</span>">Join us at our <span class="gold">next event.</span></h1><p data-ar="احجز تذكرتك واستلم رمز الدخول على بريدك الإلكتروني.">Book your ticket and receive your entry code by email.</p></div></section>
 <section class="evs" aria-live="polite"><div class="wrap"><div class="evroot" id="evRoot"><p class="evnote" data-ar="جارٍ تحميل الفعاليات…">Loading events…</p></div></div></section>
 </main>
 <style>
@@ -325,7 +359,7 @@ html[dir="rtl"] .fld select{background-position:left 16px center}
       '<div class="fld"><label for="evEmail">'+T('Email','البريد الإلكتروني')+'<i class="rq" aria-hidden="true">*</i></label><input id="evEmail" type="email" autocomplete="email" inputmode="email" dir="ltr" placeholder="you@example.com" required></div>'+
       '<div class="fld"><label for="evPhone">'+T('Mobile phone','الهاتف المحمول')+'<i class="rq" aria-hidden="true">*</i></label><input id="evPhone" type="tel" autocomplete="tel" inputmode="tel" dir="ltr" placeholder="(555) 555-5555" required></div></div>'+
       '<input class="hp" id="evWeb" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">'+
-      '<button type="submit" class="btn btn-gold asub" id="asub">'+T('Book free ticket','احجز تذكرتك المجانية')+'</button><p class="apriv">'+T('Your ticket and QR code are sent to your email. Your details are used only for this event.','تُرسل تذكرتك ورمز الدخول إلى بريدك الإلكتروني. تُستخدم بياناتك لهذه الفعالية فقط.')+'</p></form></div>'}
+      '<button type="submit" class="btn btn-gold asub" id="asub">'+T('Book ticket','احجز تذكرتك')+'</button><p class="apriv">'+T('Your ticket and QR code are sent to your email. Your details are used only for this event.','تُرسل تذكرتك ورمز الدخول إلى بريدك الإلكتروني. تُستخدم بياناتك لهذه الفعالية فقط.')+'</p></form></div>'}
     box.innerHTML=h+'</div>';
     var f=document.getElementById('evForm');if(f){f.addEventListener('input',function(){dirty=true});f.addEventListener('submit',book)}
   }
